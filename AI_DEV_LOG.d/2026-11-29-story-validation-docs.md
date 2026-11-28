@@ -6,3 +6,4 @@
 - Peer-style note: nothing here was run in the editor. CI is the only signal.
 - Docs/PLAYTEST_CHECKLIST.md: controls table taken from the source plus a per-system checklist for people installing v0.1-playtest.
 - MenaceDirector.RiseFor: the pressure rule as a pure function; MeterAndMenaceTests cover BrightIdeaMeter arithmetic and beam mapping plus the menace rule and gauge restore.
+- FlashlightBatteryTests, NoiseAndLitZoneTests: battery state rules, noise bus, lit-zone clamp.
