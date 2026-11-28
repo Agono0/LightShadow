@@ -257,6 +257,12 @@ namespace LightShadow.Story
             while (pending.Count > 0)
             {
                 (StoryTrigger trigger, int ordinal) = pending.Dequeue();
+                // During the dawn chase only the dawn beats and catches speak: a
+                // count beat (fuse, fragment, gate) landing mid-chase would play
+                // out of place and could set the confrontation flag. Dropped, not
+                // replayed: the dawn chase runs straight into the ending.
+                if (state.dawnActive && (trigger == StoryTrigger.FuseRestored
+                    || trigger == StoryTrigger.FragmentCollected || trigger == StoryTrigger.GatePowered)) continue;
                 StoryNode node = FindTriggeredNode(trigger, ordinal);
                 if (node != null)
                 {
