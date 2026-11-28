@@ -346,6 +346,9 @@ namespace LightShadow.Core
         public bool EnemyHitPlayer()
         {
             if (respawning || escaped) return false;
+            // Nour is locked in a story conversation: a catch now would cut the chain.
+            // Report "survived" so the wraith retreats instead of freezing as if lethal.
+            if (LightShadow.Story.StoryDirector.ConversationActive) return true;
 
             PlayerHealth health = player != null ? player.GetComponentInChildren<PlayerHealth>() : null;
             if (health == null)
@@ -394,6 +397,7 @@ namespace LightShadow.Core
         public void CaughtPlayer()
         {
             if (respawning || escaped) return;
+            if (LightShadow.Story.StoryDirector.ConversationActive) return;
             respawning = true;
             if (quizUI != null) quizUI.Cancel(); // no post-mortem wrong answer
             GameEvents.RaisePlayerCaught();

@@ -115,5 +115,16 @@ namespace LightShadow.Tests.Editor
             Assert.IsNull(Resolve(null));
             Assert.IsNull(Resolve("SN_DoesNotExist"));
         }
+
+        [Test]
+        public void ConversationLive_TracksChainAndCurrent()
+        {
+            PropertyInfo live = typeof(StoryDirector).GetProperty("IsConversationLive", BindingFlags.NonPublic | BindingFlags.Instance);
+            FieldInfo chain = typeof(StoryDirector).GetField("chainScheduled", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.IsFalse((bool)live.GetValue(director));
+            chain.SetValue(director, true);
+            Assert.IsTrue((bool)live.GetValue(director), "a chained node about to play counts as a live conversation");
+            chain.SetValue(director, false);
+        }
     }
 }
