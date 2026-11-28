@@ -39,10 +39,9 @@ namespace LightShadow.Tests.Editor
         NoiseEmitter MakeEmitter()
         {
             GameObject go = new GameObject("NoiseTest");
-            go.SetActive(false);                       // wire config before Awake and OnEnable
             NoiseEmitter emitter = go.AddComponent<NoiseEmitter>();
             emitter.config = config;
-            go.SetActive(true);
+            UnityMessages.Call(emitter, "OnEnable");
             spawned.Add(go);
             return emitter;
         }
@@ -80,7 +79,7 @@ namespace LightShadow.Tests.Editor
         public void DisabledEmitter_StopsListening()
         {
             NoiseEmitter emitter = MakeEmitter();
-            emitter.gameObject.SetActive(false);
+            UnityMessages.Call(emitter, "OnDisable");
             GameEvents.RaiseQuestionAnswered(false);
             Assert.AreEqual(0, heard.Count, "OnDisable must unsubscribe or the bus leaks listeners");
         }
@@ -92,7 +91,9 @@ namespace LightShadow.Tests.Editor
             BoxCollider box = go.AddComponent<BoxCollider>();
             box.size = size;
             box.isTrigger = true;
-            LitZone zone = go.AddComponent<LitZone>();     // Awake grabs the box, OnEnable registers
+            LitZone zone = go.AddComponent<LitZone>();
+            UnityMessages.Call(zone, "Awake");               // grabs the box
+            UnityMessages.Call(zone, "OnEnable");            // registers the zone
             spawned.Add(go);
             return zone;
         }

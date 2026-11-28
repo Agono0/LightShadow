@@ -21,10 +21,9 @@ namespace LightShadow.Tests.Editor
         {
             config = ScriptableObject.CreateInstance<GameConfig>();
             host = new GameObject("MeterTest");
-            host.SetActive(false);              // wire config before Awake reads it
             meter = host.AddComponent<BrightIdeaMeter>();
             meter.config = config;
-            host.SetActive(true);
+            UnityMessages.Call(meter, "Awake");
         }
 
         [TearDown]

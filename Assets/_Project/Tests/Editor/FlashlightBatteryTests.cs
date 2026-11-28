@@ -17,7 +17,8 @@ namespace LightShadow.Tests.Editor
         public void SetUp()
         {
             host = new GameObject("TorchTest");
-            torch = host.AddComponent<FlashlightBattery>();   // Awake: battery = 1, config falls back
+            torch = host.AddComponent<FlashlightBattery>();
+            UnityMessages.Call(torch, "Awake");                // battery = 1, config falls back
             torch.toggleClip = null;
         }
 

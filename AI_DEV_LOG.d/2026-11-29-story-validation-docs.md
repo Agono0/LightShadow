@@ -7,3 +7,4 @@
 - Docs/PLAYTEST_CHECKLIST.md: controls table taken from the source plus a per-system checklist for people installing v0.1-playtest.
 - MenaceDirector.RiseFor: the pressure rule as a pure function; MeterAndMenaceTests cover BrightIdeaMeter arithmetic and beam mapping plus the menace rule and gauge restore.
 - FlashlightBatteryTests, NoiseAndLitZoneTests: battery state rules, noise bus, lit-zone clamp.
+- Test helper UnityMessages: EditMode does not run Awake/OnEnable on script-added components, so lifecycle-dependent tests call them explicitly (the first CI run of the noise and lit-zone tests showed it).
