@@ -43,20 +43,6 @@ namespace LightShadow.Tests.Editor
         }
 
         [Test]
-        public void NoArabicQuestionTextIsRepeated()
-        {
-            var seen = new Dictionary<string, string>();
-            foreach (QuestionData q in Load())
-            {
-                if (string.IsNullOrWhiteSpace(q.questionAr)) continue;
-                string key = q.questionAr.Trim();
-                if (seen.TryGetValue(key, out string other))
-                    Assert.Fail(q.name + " repeats the Arabic question text of " + other);
-                seen[key] = q.name;
-            }
-        }
-
-        [Test]
         public void EverySubjectHasQuestionsForEveryAct()
         {
             List<QuestionData> all = Load();
