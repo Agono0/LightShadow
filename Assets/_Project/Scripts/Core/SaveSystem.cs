@@ -356,6 +356,7 @@ namespace LightShadow.Core
             {
                 game.ApplyLoadedState(data);
                 NotifySaveApplied(data);
+                game.CompleteRestore();
                 return;
             }
 
@@ -412,6 +413,7 @@ namespace LightShadow.Core
             if (data == null || game == null || game.player == null) return;
             game.ApplyLoadedState(data);
             NotifySaveApplied(data);
+            game.CompleteRestore();
         }
 
         // S2: Android can kill a backgrounded app, so save when it is paused or
