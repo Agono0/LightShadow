@@ -822,6 +822,8 @@ namespace LightShadow.Enemy
             if (bestDistance <= Vector3.Distance(transform.position, playerPosition)) return false;
             if (agent != null && agent.isOnNavMesh) agent.Warp(best);
             else transform.position = best;
+            // Same guard as PlaceFromSave: before Start the agent is still disabled.
+            if (agent == null || !agent.enabled || !agent.isOnNavMesh) return true;
             ResetToPatrol();
             return true;
         }
