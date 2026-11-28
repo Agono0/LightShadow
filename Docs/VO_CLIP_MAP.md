@@ -1,5 +1,8 @@
 # LIGHT SHADOW - VO clip map (generated voice, docs only)
 
+> **2026-11-28 update:** everything below describes the OLD story's 154 clips. They now live in `Assets/_Project/Legacy/VO_old` (outside Resources, not shipped, not loaded). Current voice: `Resources/VOEG/AR` (65 Gemini TTS clips for the Egyptian rewrite, Arabic only; English is subtitle-only). See `Docs/Story/VO_OBSOLETE.md`.
+
+
 Status: DOCUMENTATION ONLY. No script, scene, prefab or AudioLibrary changes by
 this PR; playback wiring is the lead's work. This doc maps the voice line ids
 from `Docs/VO_LINE_SHEET.md` (PR #16) to the generated clip files in PR #28

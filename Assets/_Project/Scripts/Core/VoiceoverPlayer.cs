@@ -48,11 +48,11 @@ namespace LightShadow.Core
         {
             LastPlayedSeconds = 0f;
             if (string.IsNullOrEmpty(lineId)) return false;
-            if (!GameSettings.NarratorEnabled) return true; // narrator off: no VO, no SAPI fallback
+            if (!GameSettings.NarratorEnabled) { Stop(); return true; } // narrator off: no VO, no fallback; cut any clip still playing
             EnsureLocale();
 
             AudioClip clip;
-            if (missing.Contains(lineId)) return false;
+            if (missing.Contains(lineId)) { Stop(); return false; }
             if (!clips.TryGetValue(lineId, out clip))
             {
                 clip = Resources.Load<AudioClip>(VoRoot + "/" + loadedLocale + "/" + lineId);
@@ -63,6 +63,7 @@ namespace LightShadow.Core
                 // Cache misses too: a line without a clip should not rescan
                 // the dictionary every time it shows.
                 missing.Add(lineId);
+                Stop(); // a new line must not talk over the previous clip
                 Debug.LogWarning("[LightShadow] No voice clip for " + lineId + " (" + loadedLocale + ", Resources/" + VoRoot + "/" + loadedLocale + "). Caller decides: story nodes may use SAPI, the ending shows subtitles only.");
                 return false;
             }
