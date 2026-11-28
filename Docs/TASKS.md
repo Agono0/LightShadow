@@ -25,7 +25,9 @@ items — both listed in "Open items" at the bottom.
       TASKS / STYLE_GUIDE / CREDITS + README/ROADMAP updates). *(P0)*
       — covered by the premium-pass-phase0 PR 3.
 - [ ] README/ROADMAP hygiene: statuses accurate, stale claims removed, links
-      resolve. *(P0)* — README/PROGRESS/PERFORMANCE/PROJECT_STATE/TASKS
+      resolve. *(P0)* — 2026-11-29: `PROJECT_STATE.md` rewritten to the current
+      main; ROADMAP.md carries a pointer banner, but its phase checklists are
+      still the 2026-10-30 text. — README/PROGRESS/PERFORMANCE/PROJECT_STATE/TASKS
       refreshed to the integration state on 2026-11-19 (this pass);
       **ROADMAP.md statuses are still stale** and remain to reconcile.
 
@@ -68,8 +70,11 @@ items — both listed in "Open items" at the bottom.
       `HeroModels` table with story materials (Mat_Story_RedInk/Glass/LED) and
       wired through SceneBuilderArt/Prefabs swap tables; ValidateBatch asserts
       14/14 FBX + 12/12 materials + swap counts. *(P2)*
-- [ ] Remaining master-plan props: optics bench, circuit puzzle, 3 fuse
-      boxes, card catalogue (still Kenney/primitive swaps). *(P2 — deferred)*
+- [x] Remaining master-plan props, logic side: optics bench, gate circuit,
+      fuse boxes and card catalogue exist as puzzles/interactables
+      (`OpticsBenchPuzzle`, `GateCircuitPuzzle`, `FuseBox`, `CatalogueSortPuzzle`).
+      Their art is still Kenney/primitive swaps and has not been looked at in
+      the editor. *(P2)*
 - [ ] Key architecture pass: replace remaining primitive architecture with
       modular kit pieces (green-dado walls, iron-grille windows, staircases,
       courtyard arches); tiled PBR stays on primitives elsewhere. *(P2)*
@@ -140,8 +145,10 @@ crank ratchet clock, recap Debug.Log, EnemyStateChanged comment, defensive
       (SceneBuilderValidation "Question Arabic fields: 60/60"). Bank expansion
       to 120 is in progress on a separate agent's branch — do not treat the
       extra 60 as shipped.
-- [ ] Credits screen wired to `Docs/CREDITS.md` content (in-game screen, EN/AR
-      chrome). *(P4)*
+- [x] Credits screen wired to `Docs/CREDITS.md` content (in-game screen, EN/AR
+      chrome). *(P4)* — `SceneBuilderCredits.BuildCreditsPanel` reads the file at
+      scene-build time; opened from the main menu CREDITS button. Unverified
+      visually (no editor run).
 
 ## P5 — Performance, release prep and VO specs
 

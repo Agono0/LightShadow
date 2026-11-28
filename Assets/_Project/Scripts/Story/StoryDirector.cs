@@ -573,9 +573,14 @@ namespace LightShadow.Story
             if (config == null) return "PartialMemory";
 
             int fragments = GameManager.Instance != null ? GameManager.Instance.FragmentsCollected : 0;
-            float accuracy = Accuracy;
-            bool confronted = flags.Contains(config.confrontedFlag);
+            return ChooseEnding(config, fragments, Accuracy, flags.Contains(config.confrontedFlag));
+        }
 
+        // The D13 formula as a pure function so the thresholds can be tested
+        // without a GameManager. Order matters: Full Recovery first, then
+        // Partial Memory, else Hollow Escape (Dawnless is decided elsewhere).
+        public static string ChooseEnding(StoryConfig config, int fragments, float accuracy, bool confronted)
+        {
             if (fragments >= GameManager.FragmentTarget
                 && accuracy >= config.fullRecoveryAccuracy
                 && confronted)
@@ -641,7 +646,16 @@ namespace LightShadow.Story
 
         public void DeserializeState(string json)
         {
-            state = string.IsNullOrEmpty(json) ? new StoryState() : JsonUtility.FromJson<StoryState>(json);
+            state = null;
+            if (!string.IsNullOrEmpty(json))
+            {
+                // A damaged blob must start the story fresh, never throw out of a restore.
+                try { state = JsonUtility.FromJson<StoryState>(json); }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning("[LightShadow] Story save blob unreadable, starting the story fresh: " + exception.Message);
+                }
+            }
             if (state == null) state = new StoryState();
 
             played.Clear();

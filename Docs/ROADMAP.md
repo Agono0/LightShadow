@@ -2,6 +2,9 @@
 
 **Owner:** Lead TD · **Branch:** `feature/premium-pass` · **Last updated:** 2026-10-30
 
+> **Status note (2026-11-29):** the phase checklists below are the 2026-10-30 plan and are not
+> kept current. The live state is `Docs/PROJECT_STATE.md`; the live backlog is `Docs/TASKS.md`.
+
 Priority order: fix criticals → art/visual identity → performance & platform targets →
 story depth → integration gates. Criticals (audit C1, build profiles) were fixed first.
 
