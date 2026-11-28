@@ -5,3 +5,6 @@ The story text was rewritten (Nour's night in a Shubra school, Abla Fatma's ridd
 New recordings needed: see `Docs/Story/VO_RECORDING_SHEET.csv` (65 Arabic lines). TTS is off (`StoryTeller.TtsEnabled = false`), so unrecorded lines are subtitle-only.
 
 Old files made obsolete: all of the above. The unchanged ids (`VO_SN_*`) keep the same names in the new folder.
+
+## Update: generated voice (2026-11-28)
+Ziad did not record. On the user's word the 65 Arabic lines were generated with synthetic Microsoft Edge neural voices (ar-EG-SalmaNeural for Nour and Mama, ar-EG-ShakirNeural for the Narrator and the Forgotten, with per-character pitch, speed and light echo or whisper effects) and shipped as `Resources/VOEG/AR/*.ogg`. Any credit or doc must say "synthetic voice". `StoryTeller.TtsEnabled` stays false. A human recording can replace any file later by name.
