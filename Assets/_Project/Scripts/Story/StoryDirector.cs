@@ -664,6 +664,13 @@ namespace LightShadow.Story
             StopNarration();
             if (dialogueUI != null) dialogueUI.Hide();
             DeserializeState(data.storyJson);
+            // Saved before the opening beat: the scene-load queue was just cleared,
+            // so queue the intro again (it plays once per fresh run).
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneNames.School && config != null
+                && !string.IsNullOrEmpty(config.actStartNodeId) && !played.Contains(config.actStartNodeId))
+            {
+                QueueTrigger(StoryTrigger.ActStart, 0);
+            }
             // Nothing on screen while a save is applied - the next trigger will
             // resume the graph from wherever the flags/played set stands.
         }

@@ -91,6 +91,12 @@ namespace LightShadow.Gameplay
             {
                 Debug.LogWarning("[LightShadow] Puzzle save blob unreadable, starting puzzles fresh: " + exception.Message);
             }
+            // A same-scene restore: puzzles are already registered, so push the
+            // solved state to them now (a scene load registers them afterwards).
+            foreach (KeyValuePair<string, PuzzleBase> pair in byId)
+            {
+                if (pair.Value != null && solved.Contains(pair.Key)) pair.Value.RestoreSolved();
+            }
         }
     }
 }
