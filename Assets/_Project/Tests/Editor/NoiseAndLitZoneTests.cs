@@ -35,6 +35,8 @@ namespace LightShadow.Tests.Editor
                 // LitZone keeps a static registry; unregister before destroying.
                 LitZone zone = go.GetComponent<LitZone>();
                 if (zone != null) UnityMessages.Call(zone, "OnDisable");
+                NoiseEmitter emitter = go.GetComponent<NoiseEmitter>();
+                if (emitter != null) UnityMessages.Call(emitter, "OnDisable");
                 Object.DestroyImmediate(go);
             }
             spawned.Clear();
