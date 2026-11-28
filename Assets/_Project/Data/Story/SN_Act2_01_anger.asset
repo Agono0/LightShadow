@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: The whisper folds in on itself, chalk under a door, static rising. Somewhere
-    down the wing a poster goes blank.
+  text: "The whisper folds in on itself: chalk under a door, static rising. Down the wing, a name on a poster goes blank."
   localizationKeys: []
   choices: []
   nextNodeId: 

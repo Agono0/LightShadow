@@ -72,7 +72,7 @@ namespace LightShadow.Contrib.Ahmed.Tests.Editor
                 "the pressed jasmine and photograph",
                 "her mug and the note for a colleague",
                 "the hand-drawn health chart",
-                "Her handwriting under a drawing of a bandaged arm: \"First the hands, always the hands.\"",
+                "Card 6, under a drawing of a bandaged arm: \"Share it and it never runs out. First the hands, always the hands.\"",
                 "the poetry-evening programme"
             })
             {
@@ -115,12 +115,12 @@ namespace LightShadow.Contrib.Ahmed.Tests.Editor
         {
             foreach (string key in new[]
             {
-                "Between the pages, a jasmine flower. Mother pressed it the week I started school.",
-                "\"Light travels in straight lines - so do stories.\"",
-                "An encouraging note in red pen: \"You see more than you think.\"",
-                "She kept the photograph of this bench, and the jasmine she picked beside it.",
-                "\"Keep the light on for the ones who come after.\"",
-                "Her name is on the programme, third from the bottom, in small neat print."
+                "Card 1, tucked in a library book: \"What you learn is a lamp.\" Mama pressed a jasmine here the week I started school.",
+                "Card 2, pinned in the optics cabinet: \"Don't keep it in a drawer. Light travels in straight lines, and so do stories.\"",
+                "Card 4, in red pen on my old exam paper: \"You see more than you think. Read it aloud, even to an empty room.\"",
+                "Card 3, behind the photograph of this bench: \"Water it like jasmine.\" Amm Sayed's broom is in the corner of the frame.",
+                "Card 7, left in the mug on the sink: \"Keep the light on for the ones who come after.\"",
+                "Card 5, on the programme, beside her name, third from the bottom: \"Say every name.\""
             })
             {
                 AssertTranslates(key);

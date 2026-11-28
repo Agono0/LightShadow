@@ -19,11 +19,10 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: 'The crank is cold and eager. Before I turn it: one promise, out loud, because
-    the school is listening, and schools keep records.'
+  text: "The crank is cold and eager. Before I turn it: one promise, out loud, because the school is listening, and schools keep registers."
   localizationKeys: []
   choices:
-  - text: I'll keep the light on. For the ones who come after.
+  - text: "I'll keep the light on. For the ones who come after."
     setFlags:
     - promised_light
     requiredFlags: []

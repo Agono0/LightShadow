@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: The garden bench. A jasmine pressed flat in her book of poems, and a photograph
-    of this exact bench, her hand caught in the corner of the frame.
+  text: "The garden bench. A jasmine pressed flat in her book of poems, and a photograph of this bench with Amm Sayed's broom caught in the corner of the frame."
   localizationKeys: []
   choices:
   - text: Sit for one minute. The Shadow slows near light; grief slows near benches.

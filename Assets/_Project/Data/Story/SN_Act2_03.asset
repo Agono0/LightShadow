@@ -19,11 +19,10 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: 'Pinned inside the optics cabinet, in her lesson-plan voice: "Light travels
-    in straight lines - so do stories."'
+  text: "Pinned inside the optics cabinet, in her lesson-plan voice: \"Don't keep it in a drawer. Light travels in straight lines, and so do stories.\""
   localizationKeys: []
   choices:
-  - text: Read it aloud, exactly as written. Precision is a kind of prayer.
+  - text: "Read it aloud, exactly as written. Precision is a kind of prayer."
     setFlags:
     - optics_aloud
     requiredFlags: []

@@ -65,8 +65,14 @@ namespace LightShadow.Core
         }
 #endif
 
+        // Product decision (relayed 2026-11-28): no synthetic voice for the
+        // story. Lines are subtitles until the real recordings land in
+        // Resources/VOEG. Flip to true only to bring the SAPI narrator back.
+        public static bool TtsEnabled = false;
+
         public static void Speak(string text, bool interrupt = false)
         {
+            if (!TtsEnabled) return;
             if (string.IsNullOrEmpty(text)) return;
             if (!GameSettings.NarratorEnabled) return;
 

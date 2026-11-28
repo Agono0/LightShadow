@@ -19,12 +19,10 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: 'Between me and the gate it has stopped pretending to be smoke. It is the
-    school''s whole forgetting, standing up: blank posters, erased names, a poem
-    with its middle rubbed out.'
+  text: "Between me and the gate it has stopped pretending to be smoke. It is the school's whole forgetting, standing up: blank posters, unanswered names, a poem with its middle rubbed out."
   localizationKeys: []
   choices:
-  - text: Say her name back to it. "Her name was-"
+  - text: "Call its roll for it, gently, name by name. \"Is anyone here?\""
     setFlags: []
     requiredFlags: []
     blockedFlags: []

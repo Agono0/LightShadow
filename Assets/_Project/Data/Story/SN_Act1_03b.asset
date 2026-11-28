@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: It stands at the end of the corridor the way a sentence stands when one word
-    has been rubbed out. My beam touches it and it slides away. Politely.
+  text: "It stands at the end of the corridor like a name nobody answers on the roll call. My beam touches it and it slides away. Politely."
   localizationKeys: []
   choices: []
   nextNodeId: SN_Act1_02

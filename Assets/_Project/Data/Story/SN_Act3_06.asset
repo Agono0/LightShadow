@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 1
-  text: Faster, habibti. The bell does not wait for the slow - and neither does the
-    morning.
+  text: "Yalla, habibti. The bell does not wait for the slow, and neither does the morning."
   localizationKeys: []
   choices: []
   nextNodeId: SN_Act3_08

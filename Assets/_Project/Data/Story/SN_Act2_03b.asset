@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 1
-  text: ...and so do stories. Straight lines, even through walls. Especially through
-    walls.
+  text: "...and so do stories. Tell one in the first row and it reaches the last. Even through walls. Especially through walls."
   localizationKeys: []
   choices: []
   nextNodeId: 

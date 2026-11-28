@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 1
-  text: First the wiring, then the reading. One room at a time - that is how you
-    eat a school.
+  text: "First fix the light, then read, ya habibti. A school is like a riddle: one piece at a time, never in one bite."
   localizationKeys: []
   choices:
   - text: Stay in the light while it hums.

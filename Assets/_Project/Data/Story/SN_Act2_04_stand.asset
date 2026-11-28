@@ -19,9 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: '"...kept. Kept it. Kept-" It folds my name carefully, like paper, and sets
-    it down between us. Down the aisle: a door I never once used. The back stairs.
-    I know the way now.'
+  text: "\"...kept. Kept it. Kept-\" It folds my name carefully, like paper, and sets it down between us. Down the aisle: the back stairs, the door Amm Sayed always called \"just for the broom\". I know the way now."
   localizationKeys: []
   choices: []
   nextNodeId: 

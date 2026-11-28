@@ -1,3 +1,41 @@
+# EGYPTIAN REWRITE (2026-11-28) — "الجرس الأخير / The Last Bell"
+
+This section supersedes the setting, names and text of the sections below. Mechanics, node ids, flags,
+stats and endings are unchanged.
+
+- Setting: Al-Noor primary school in Shubra, Cairo, demolished at dawn for a tower. Night before.
+- Nour (19) climbs in for her late mother's memory box. Her mother, **Abla Fatma**, taught Arabic for 30 years and ended every June with a treasure hunt of riddle cards. **Amm Sayed** is the caretaker (mentioned only).
+- The haunting: **المنسي (the Forgotten)**, the Shadow. It keeps the names nobody ever answered on the roll call. It is sad, polite and hollow, never violent: "the horror erases, never harms".
+- Moral (المغزى): *what you learn is a lamp, and it only grows when you give it away; nobody is forgotten while someone says their name.*
+- Egyptian texture: morning assembly (طابور), roll call (حاضر), tea with milk, jasmine (فل), the caretaker's broom, the call to prayer at dawn, school bell.
+
+## The riddle cards (the puzzles are the story)
+Seven cards (the existing fragments). Read in order they spell Abla Fatma's last message:
+1. Bookmark (library, Language): "What you learn is a lamp."
+2. Optics note (lab, Science): "Don't keep it in a drawer. Light travels in straight lines, and so do stories."
+3. Jasmine and photograph (garden, Science): "Water it like jasmine."
+4. Exam paper (staff room, Language): "You see more than you think. Read it aloud, even to an empty room."
+5. Programme (stage, History): "Say every name."
+6. Health chart (infirmary, Health): "Share it and it never runs out. First the hands, always the hands."
+7. Mug (staff room, Health): "Keep the light on for the ones who come after."
+
+## Why each puzzle exists in the story
+| Puzzle | Story reason |
+|---|---|
+| Fuse boxes (3 wings) | Amm Sayed and Abla Fatma kept the wing wiring alive; light is how the school is read again. Each fuse wakes a memory. |
+| Quiz boards by category (Math cipher, library sort, optics, map, first aid, stage) | Each board is one of Abla Fatma's lessons she turned into a riddle; a right answer charges the torch and opens the next card. |
+| Classroom chalkboard cipher | Her first-day lesson, still on the board. |
+| Library card sort | The "return by Thursday" books: borrowed knowledge goes back by teaching it. |
+| Optics bench | The light lesson: stories travel in straight lines. |
+| Staff-room map and locker | Where her students ended up; the locker holds her red pen. |
+| Infirmary first-aid order | The nurse's room: first the hands, always the hands. |
+| Stage curtain and lights | The end-of-year show where every name was read aloud. |
+| Gate crank and circuit | The last door: the promise out loud is the key. |
+
+## Endings
+FullRecovery: cards read in order, roll called at the pavement, a hundred voices answer "present". PartialMemory: gaps in the sentence, two voices answer. HollowEscape: she kept it in the drawer and read nothing aloud. Dawnless: the school keeps the book nobody borrowed.
+
+---
 # LIGHT SHADOW — Story Bible
 
 Narrative design for the premium pass (sub-agent 3, NARRATIVE). Source of truth for tone,

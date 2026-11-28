@@ -20,6 +20,12 @@ namespace LightShadow.Core
         // What the last Play() did, for the dev console and bug reports.
         public static string LastStatus { get; private set; } = "";
 
+        // Egyptian-story pass: the 2026-11 rewrite made every clip under
+        // Resources/VO obsolete (the old recordings voice the old text). The
+        // new recordings land in Resources/VOEG/<AR|EN>/VO_<id>.ogg. Until a
+        // line is recorded it shows as a subtitle only (no TTS).
+        public const string VoRoot = "VOEG";
+
         static string Locale => Localization.Current == GameLanguage.Arabic ? "AR" : "EN";
 
         static void EnsureLocale()
@@ -49,7 +55,7 @@ namespace LightShadow.Core
             if (missing.Contains(lineId)) return false;
             if (!clips.TryGetValue(lineId, out clip))
             {
-                clip = Resources.Load<AudioClip>("VO/" + loadedLocale + "/" + lineId);
+                clip = Resources.Load<AudioClip>(VoRoot + "/" + loadedLocale + "/" + lineId);
                 if (clip != null) clips[lineId] = clip;
             }
             if (clip == null)
@@ -57,7 +63,7 @@ namespace LightShadow.Core
                 // Cache misses too: a line without a clip should not rescan
                 // the dictionary every time it shows.
                 missing.Add(lineId);
-                Debug.LogWarning("[LightShadow] No voice clip for " + lineId + " (" + loadedLocale + ", Resources/VO/" + loadedLocale + "). Caller decides: story nodes may use SAPI, the ending shows subtitles only.");
+                Debug.LogWarning("[LightShadow] No voice clip for " + lineId + " (" + loadedLocale + ", Resources/" + VoRoot + "/" + loadedLocale + "). Caller decides: story nodes may use SAPI, the ending shows subtitles only.");
                 return false;
             }
 

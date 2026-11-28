@@ -19,11 +19,10 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: 'On her desk: the empty memory box, and one card in her handwriting. "Put
-    me back together."'
+  text: "On her desk: the empty memory box, and one card in her handwriting. \"Last treasure hunt, ya Nour. Solve my riddles and bring me home.\""
   localizationKeys: []
   choices:
-  - text: Slide the card into my pocket. Evidence first.
+  - text: "Slide the card into my pocket. First the clue, then the courage."
     setFlags:
     - card_pocket
     requiredFlags: []

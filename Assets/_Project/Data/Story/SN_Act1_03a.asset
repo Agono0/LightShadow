@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: Warm light on white sheets. Her classroom smelled like this - chalk, jasmine,
-    the inside of a book.
+  text: "Warm light on white sheets. Her classroom smelled like this: chalk, jasmine, and tea with milk gone cold on the desk."
   localizationKeys: []
   choices: []
   nextNodeId: SN_Act1_02

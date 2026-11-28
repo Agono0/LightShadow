@@ -19,7 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 1
-  text: Go on, then. Knowledge is the only light that follows a person into the dark.
+  text: "Go on, then. What you learn is a lamp: the more you share it, the farther it lights."
   localizationKeys: []
   choices: []
   nextNodeId: 

@@ -156,7 +156,11 @@ namespace LightShadow.UI
             ApplyDawn(0f);
 
             // The narrator closes the night once, before the recap appears.
-            StoryTeller.Speak(endingNode != null && endingNode.localizationKeys != null
+            // Recorded close (Resources/VOEG, id VO_END_<endingId>); subtitle-only
+            // until it exists (TTS is off).
+            bool endVoice = endingNode != null && !string.IsNullOrEmpty(endingNode.endingId)
+                && VoiceoverPlayer.Play("VO_END_" + endingNode.endingId);
+            if (!endVoice) StoryTeller.Speak(endingNode != null && endingNode.localizationKeys != null
                     && endingNode.localizationKeys.Length > 1
                 ? StoryStrings.Get(endingNode.localizationKeys[1])
                 : Localization.Tr(

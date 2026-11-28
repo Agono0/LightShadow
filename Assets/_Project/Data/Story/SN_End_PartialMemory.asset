@@ -19,21 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 3
-  text: 'The gate closes. The dawn is ordinary and enormous.
-
-
-    The box is not
-    full. She can name the missing pieces - which is its own kind of remembering
-    - and the pieces she has, she has read aloud, checked, and corrected, the way
-    her mother taught her to study.
-
-
-    Some of the voice is gone. Not all of it.
-    Never all of it.
-
-
-    She carries the box home the way you carry a lit lamp
-    through wind: close, and careful.'
+  text: "The gate closes. The dawn is ordinary and enormous.\n\nThe box is not full. She can name the missing pieces, which is its own kind of remembering, and the pieces she has, she has read aloud, checked, and corrected, the way her mother taught her to study. The sentence on the cards has gaps, but she can guess the words between them.\n\nSome of the voice is gone. Not all of it. Never all of it.\n\nShe carries the box home the way you carry a lit lamp through wind: close, and careful. At the corner she calls two names, and two voices answer."
   localizationKeys:
   - PARTIAL MEMORY
   - She saved what she could hold. Some of the voice is gone; not all of it.

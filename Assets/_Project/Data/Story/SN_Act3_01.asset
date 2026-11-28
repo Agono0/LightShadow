@@ -19,9 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: 'Fuse three. The staff room lights up row by row, and there is her mug beside
-    the sink, and a note she left a colleague: "Back Thursday - the kettle forgives
-    you."'
+  text: "Fuse three. The staff room lights up row by row, and there is her mug beside the sink, and a note for a colleague: \"Back Thursday. Keep my tea warm.\""
   localizationKeys: []
   choices:
   - text: Pour the cold tea out first. Then take the mug.

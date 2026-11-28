@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: 'Fuse two hums awake. Through the lab window, on the lit floor: two shadows.
-    Mine - and one more, edges smudged like an eraser was passed over it.'
+  text: "Fuse two hums awake. Through the lab window, on the lit floor: two shadows. Mine, and one more, smudged like a name rubbed off the attendance sheet."
   localizationKeys: []
   choices:
   - text: Call her name into the wing.

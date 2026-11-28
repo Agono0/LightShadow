@@ -19,22 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 3
-  text: 'The gate closes behind her. The sky over the school turns from black to
-    grey to a thin, clean gold.
-
-
-    On the pavement she opens the box: bookmark,
-    paper, jasmine, note, programme, mug. Six small true things. She reads the lesson
-    plans to the last page - the one line she has been climbing toward all night.
-
-
-    At
-    a first-floor window the Shadow stands like a student kept after class, and watches
-    the light walk away without her.
-
-
-    Knowledge is the only light that follows
-    a person into the dark. Tonight it followed Nour all the way out.'
+  text: "The gate closes behind her. The sky over Shubra turns from black to grey to a thin, clean gold, and the first call to prayer rolls over the rooftops.\n\nOn the pavement she opens the box: bookmark, paper, jasmine, note, programme, mug. Six small true things. She lays the riddle cards in the order her mother hid them, and they read as one sentence: \"What you learn is a lamp. Don't keep it in a drawer. Water it like jasmine. Read it aloud. Say every name. Share it, and it never runs out. Keep the light on for the ones who come after.\"\n\nShe calls the roll of the school, every name she can remember, up at the empty windows. From a first-floor window, one voice answers: \"Present.\" Then another. Then the whole building, like a morning assembly.\n\nKnowledge is the only light that follows a person into the dark, and it only grows when it is given away. Tonight it followed Nour all the way out."
   localizationKeys:
   - FULL RECOVERY
   - Six pieces, every answer held. The box is full, and the morning lets her carry

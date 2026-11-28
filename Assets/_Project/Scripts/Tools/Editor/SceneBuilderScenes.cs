@@ -741,7 +741,7 @@ namespace LightShadow.Tools
                 Quaternion.identity, 0.03f, 48, new Color(0.95f, 0.90f, 0.72f));
 
             CreateFragment(prefabs, t, "Fragment_Bookmark", new Vector3(-12f, 0.86f, -17f), Quaternion.Euler(0f, 20f, 0f),
-                "the pressed-flower bookmark", "Between the pages, a jasmine flower. Mother pressed it the week I started school.",
+                "the pressed-flower bookmark", "Card 1, tucked in a library book: \"What you learn is a lamp.\" Mama pressed a jasmine here the week I started school.",
                 QuestionCategory.Language);
 
             CreateBattery(prefabs, t, "Battery_Library", new Vector3(-19.3f, 0.9f, -12f));
@@ -780,7 +780,7 @@ namespace LightShadow.Tools
             }
 
             CreateFragment(prefabs, t, "Fragment_Optics", new Vector3(20.5f, 2.18f, -9f), Quaternion.Euler(0f, -90f, 0f),
-                "the note in the optics cabinet", "\"Light travels in straight lines - so do stories.\"",
+                "the note in the optics cabinet", "Card 2, pinned in the optics cabinet: \"Don't keep it in a drawer. Light travels in straight lines, and so do stories.\"",
                 QuestionCategory.Science);
 
             CreateBattery(prefabs, t, "Battery_Physics", new Vector3(10f, 0.92f, -18f));
@@ -813,7 +813,7 @@ namespace LightShadow.Tools
             Table(t, "TeacherDesk", new Vector3(-12f, 0f, 16.4f), new Vector3(2.6f, 1.2f), palette.wood);
 
             CreateFragment(prefabs, t, "Fragment_ExamPaper", new Vector3(-12f, 0.9f, 16.4f), Quaternion.Euler(0f, 12f, 0f),
-                "the marked exam paper", "An encouraging note in red pen: \"You see more than you think.\"",
+                "the marked exam paper", "Card 4, in red pen on my old exam paper: \"You see more than you think. Read it aloud, even to an empty room.\"",
                 QuestionCategory.Language);
 
             CreateBattery(prefabs, t, "Battery_Classroom", new Vector3(-20.2f, 0.05f, 5.2f));
@@ -841,7 +841,7 @@ namespace LightShadow.Tools
             AddBush(t, new Vector3(9.2f, 0.45f, 12f), 0.45f, palette);
 
             CreateFragment(prefabs, t, "Fragment_Jasmine", new Vector3(12f, 0.56f, 10f), Quaternion.Euler(0f, -20f, 0f),
-                "the pressed jasmine and photograph", "She kept the photograph of this bench, and the jasmine she picked beside it.",
+                "the pressed jasmine and photograph", "Card 3, behind the photograph of this bench: \"Water it like jasmine.\" Amm Sayed's broom is in the corner of the frame.",
                 QuestionCategory.Science);
 
             CreateBattery(prefabs, t, "Battery_Garden", new Vector3(19.8f, 0.62f, 6f));
@@ -862,7 +862,7 @@ namespace LightShadow.Tools
             Box(t, "Lockers_3", new Vector3(-21.4f, 1.1f, 25f), new Vector3(0.7f, 2.2f, 0.8f), palette.metal);
 
             CreateFragment(prefabs, t, "Fragment_Mug", new Vector3(-12f, 0.86f, 23f), Quaternion.Euler(0f, 35f, 0f),
-                "her mug and the note for a colleague", "\"Keep the light on for the ones who come after.\"",
+                "her mug and the note for a colleague", "Card 7, left in the mug on the sink: \"Keep the light on for the ones who come after.\"",
                 QuestionCategory.Health);
 
             CreateBattery(prefabs, t, "Battery_Staff", new Vector3(-16f, 0.9f, 23f));
@@ -886,7 +886,7 @@ namespace LightShadow.Tools
             Box(t, "SinkBasin", new Vector3(-6f, 1.02f, 3.3f), new Vector3(0.7f, 0.08f, 0.45f), palette.water, false);
 
             CreateFragment(prefabs, t, "Fragment_HealthChart", new Vector3(-6f, 1.1f, 3.3f), Quaternion.Euler(0f, -15f, 0f),
-                "the hand-drawn health chart", "Her handwriting under a drawing of a bandaged arm: \"First the hands, always the hands.\"",
+                "the hand-drawn health chart", "Card 6, under a drawing of a bandaged arm: \"Share it and it never runs out. First the hands, always the hands.\"",
                 QuestionCategory.Health);
 
             CreateBoard(prefabs, t, database, "Board_Infirmary", new Vector3(-9f, 1.7f, 3.82f), Quaternion.Euler(0f, 180f, 0f));
@@ -914,7 +914,7 @@ namespace LightShadow.Tools
             }
 
             CreateFragment(prefabs, t, "Fragment_Programme", new Vector3(0f, 0.42f, 39f), Quaternion.Euler(0f, -10f, 0f),
-                "the poetry-evening programme", "Her name is on the programme, third from the bottom, in small neat print.",
+                "the poetry-evening programme", "Card 5, on the programme, beside her name, third from the bottom: \"Say every name.\"",
                 QuestionCategory.History);
 
             CreateBattery(prefabs, t, "Battery_MainHall", new Vector3(10f, 0.05f, 29f));
@@ -973,17 +973,17 @@ namespace LightShadow.Tools
                 new Color(0.80f, 0.74f, 0.60f));
 
             CreateWorldText(parent, "Story_Physics",
-                "\"Light travels in straight lines - so do stories.\"",
+                "Card 2, pinned in the optics cabinet: \"Don't keep it in a drawer. Light travels in straight lines, and so do stories.\"",
                 new Vector3(15.4f, 1.55f, -21.76f), Quaternion.Euler(0f, 180f, 0f), 0.035f, 48,
                 new Color(0.80f, 0.74f, 0.60f));
 
             CreateWorldText(parent, "Story_Garden",
-                "She kept the photograph of this bench, and the jasmine she picked beside it.",
+                "Card 3, behind the photograph of this bench: \"Water it like jasmine.\" Amm Sayed's broom is in the corner of the frame.",
                 new Vector3(15.4f, 1.55f, 18.12f), Quaternion.identity, 0.035f, 48,
                 new Color(0.80f, 0.74f, 0.60f));
 
             CreateWorldText(parent, "Story_Staff",
-                "An encouraging note in red pen: \"You see more than you think.\"",
+                "Card 4, in red pen on my old exam paper: \"You see more than you think. Read it aloud, even to an empty room.\"",
                 new Vector3(-11.4f, 1.55f, 20.12f), Quaternion.Euler(0f, 180f, 0f), 0.035f, 48,
                 new Color(0.80f, 0.74f, 0.60f));
 
@@ -993,12 +993,12 @@ namespace LightShadow.Tools
                 new Color(0.80f, 0.74f, 0.60f));
 
             CreateWorldText(parent, "Story_Programme",
-                "Her name is on the programme, third from the bottom, in small neat print.",
+                "Card 5, on the programme, beside her name, third from the bottom: \"Say every name.\"",
                 new Vector3(0f, 1.15f, 40.54f), Quaternion.identity, 0.035f, 48,
                 new Color(0.80f, 0.74f, 0.60f));
 
             CreateWorldText(parent, "Story_Keep",
-                "\"Keep the light on for the ones who come after.\"",
+                "Card 7, left in the mug on the sink: \"Keep the light on for the ones who come after.\"",
                 new Vector3(0f, 2.85f, 40.54f), Quaternion.identity, 0.04f, 48,
                 new Color(0.83f, 0.77f, 0.62f));
 

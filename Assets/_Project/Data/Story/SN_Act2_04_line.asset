@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: I say it like a student who did the reading. Straight lines, even through
-    walls. The Shadow thins to a smudge and is gone down the dark aisle.
+  text: "I say it like the top of the class. Light travels in straight lines, and so do stories. The Shadow thins to a smudge and is gone down the dark aisle."
   localizationKeys: []
   choices: []
   nextNodeId: 

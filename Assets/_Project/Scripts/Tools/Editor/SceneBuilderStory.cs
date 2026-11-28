@@ -225,19 +225,19 @@ namespace LightShadow.Tools
         {
             // ---------------- ACT I - LOCKED IN ----------------
             N("SN_Act1_01", StorySpeaker.Nour, StoryTrigger.ActStart, 0,
-                "The gate slams behind me. Of course it does. Schools only open all the way for the last time.",
+                "The gate slams behind me. Of course it does. Our school only opens all the way on its last night.",
                 choices: new[]
                 {
-                    C("Steady. Count the windows that still hold light: three.", "SN_Act1_01b", set: "mood_steady", c: 0.2f),
-                    C("Walk like I'm only late for her class.", "SN_Act1_01b", set: "mood_role", b: 0.1f),
-                    C("Say sorry to the dark. Quietly, so it knows my hands are empty.", "SN_Act1_01b", set: "mood_apology", t: 0.2f),
+                    C("Breathe. Count the windows that still hold light: three.", "SN_Act1_01b", set: "mood_steady", c: 0.2f),
+                    C("Walk like I'm late for first period, not for a demolition.", "SN_Act1_01b", set: "mood_role", b: 0.1f),
+                    C("Say bismillah, then sorry to the dark. Quietly, so it knows my hands are empty.", "SN_Act1_01b", set: "mood_apology", t: 0.2f),
                 }),
 
             N("SN_Act1_01b", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "Three wings, three fuse boxes, six pieces of her. The crew comes at dawn. All right. One room at a time."),
+                "Three wings, three fuse boxes, and her last treasure hunt: riddle cards hidden all over the school. The bulldozers come at dawn. All right. One room at a time."),
 
             N("SN_Act1_03", StorySpeaker.Mother, StoryTrigger.FuseRestored, 1,
-                "First the wiring, then the reading. One room at a time - that is how you eat a school.",
+                "First fix the light, then read, ya habibti. A school is like a riddle: one piece at a time, never in one bite.",
                 choices: new[]
                 {
                     C("Stay in the light while it hums.", "SN_Act1_03a", c: 0.1f),
@@ -247,18 +247,18 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_Act1_03a", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "Warm light on white sheets. Her classroom smelled like this - chalk, jasmine, the inside of a book.",
+                "Warm light on white sheets. Her classroom smelled like this: chalk, jasmine, and tea with milk gone cold on the desk.",
                 next: "SN_Act1_02"),
 
             N("SN_Act1_03b", StorySpeaker.Shadow, StoryTrigger.None, 0,
-                "It stands at the end of the corridor the way a sentence stands when one word has been rubbed out. My beam touches it and it slides away. Politely.",
+                "It stands at the end of the corridor like a name nobody answers on the roll call. My beam touches it and it slides away. Politely.",
                 next: "SN_Act1_02"),
 
             N("SN_Act1_02", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "On her desk: the empty memory box, and one card in her handwriting. \"Put me back together.\"",
+                "On her desk: the empty memory box, and one card in her handwriting. \"Last treasure hunt, ya Nour. Solve my riddles and bring me home.\"",
                 choices: new[]
                 {
-                    C("Slide the card into my pocket. Evidence first.", "SN_Act1_02b", set: "card_pocket", b: 0.1f),
+                    C("Slide the card into my pocket. First the clue, then the courage.", "SN_Act1_02b", set: "card_pocket", b: 0.1f),
                     C("Read it aloud. Like she's listening.", "SN_Act1_02b",
                         set: "card_read_aloud", t: 0.3f, c: 0.1f, timed: true, seconds: 7f, timeout: "SN_Act1_02t"),
                     C("Leave it on the desk. I'll take it when the box is full.", "SN_Act1_02b", set: "card_left"),
@@ -269,10 +269,10 @@ namespace LightShadow.Tools
                 next: "SN_Act1_02b", enterSet: "card_pocket", enterT: -0.1f),
 
             N("SN_Act1_02b", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "Six fragments, three fuse boxes, one gate. I know the shape of this night. I have been studying for it my whole life."),
+                "Six riddle cards, three fuse boxes, one gate. I know the shape of this night. She trained me for it every June."),
 
             N("SN_Act1_04", StorySpeaker.Nour, StoryTrigger.FragmentCollected, 1,
-                "A pressed-flower bookmark, left in a book she never re-shelved. Her hand underneath: \"Return by Thursday.\" I am four years late.",
+                "The bookmark, in a library book she never re-shelved. Her handwriting: \"Return by Thursday.\" What you borrow, you return by teaching it. I am four years late.",
                 choices: new[]
                 {
                     C("Press it between the lesson plans. Where it belongs.", "SN_Act1_04b", set: "bookmark_boxed", c: 0.2f),
@@ -287,7 +287,7 @@ namespace LightShadow.Tools
 
             // ---------------- ACT II - THE DARK WINGS ----------------
             N("SN_Act2_01", StorySpeaker.Nour, StoryTrigger.FuseRestored, 2,
-                "Fuse two hums awake. Through the lab window, on the lit floor: two shadows. Mine - and one more, edges smudged like an eraser was passed over it.",
+                "Fuse two hums awake. Through the lab window, on the lit floor: two shadows. Mine, and one more, smudged like a name rubbed off the attendance sheet.",
                 choices: new[]
                 {
                     C("Call her name into the wing.", "SN_Act2_01_calm",
@@ -298,17 +298,17 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_Act2_01_calm", StorySpeaker.Shadow, StoryTrigger.None, 0,
-                "It answers with a name. Almost mine. The vowels are worn like stairs. \"...N-oor. Nour.\" It has been practicing."),
+                "It answers with a name. Almost mine. The vowels are worn like old stairs. \"...N-oor. Nour.\" It has been practicing for years, alone."),
 
             N("SN_Act2_01_anger", StorySpeaker.Shadow, StoryTrigger.None, 0,
-                "The whisper folds in on itself, chalk under a door, static rising. Somewhere down the wing a poster goes blank.",
+                "The whisper folds in on itself: chalk under a door, static rising. Down the wing, a name on a poster goes blank.",
                 enterSet: "angered_shadow"),
 
             N("SN_Act2_01_pass", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "The science wing is awake. One fuse box left, and the staff room that remembers her red pen."),
+                "The science wing is awake. One fuse box left, and the staff room where she drank her tea."),
 
             N("SN_Act2_02", StorySpeaker.Nour, StoryTrigger.FragmentCollected, 3,
-                "The garden bench. A jasmine pressed flat in her book of poems, and a photograph of this exact bench, her hand caught in the corner of the frame.",
+                "The garden bench. A jasmine pressed flat in her book of poems, and a photograph of this bench with Amm Sayed's broom caught in the corner of the frame.",
                 choices: new[]
                 {
                     C("Sit for one minute. The Shadow slows near light; grief slows near benches.", "SN_Act2_02b",
@@ -325,7 +325,7 @@ namespace LightShadow.Tools
                 "Water the jasmine on Thursdays. Talk to it. Plants are students that never interrupt."),
 
             N("SN_Act2_03", StorySpeaker.Nour, StoryTrigger.FragmentCollected, 4,
-                "Pinned inside the optics cabinet, in her lesson-plan voice: \"Light travels in straight lines - so do stories.\"",
+                "Pinned inside the optics cabinet, in her lesson-plan voice: \"Don't keep it in a drawer. Light travels in straight lines, and so do stories.\"",
                 choices: new[]
                 {
                     C("Read it aloud, exactly as written. Precision is a kind of prayer.", "SN_Act2_03b",
@@ -334,23 +334,23 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_Act2_03b", StorySpeaker.Mother, StoryTrigger.None, 0,
-                "...and so do stories. Straight lines, even through walls. Especially through walls."),
+                "...and so do stories. Tell one in the first row and it reaches the last. Even through walls. Especially through walls."),
 
             N("SN_Act2_04", StorySpeaker.Shadow, StoryTrigger.FragmentCollected, 5,
-                "It stands in the assembly hall aisle with a roll call in its mouth. Names, most of them worn past reading. One it has kept too well: mine.",
+                "It stands in the assembly hall aisle with the morning roll call in its mouth. Names, most of them worn past reading. The ones nobody ever answered. One it has kept too well: mine.",
                 choices: new[]
                 {
-                    C("Answer it. \"That one's mine. You can't have it.\"", "SN_Act2_04_stand",
+                    C("Answer it like roll call. \"Present. That one's mine. You can't have it.\"", "SN_Act2_04_stand",
                         b: 0.4f, timed: true, seconds: 10f, timeout: "SN_Act2_04_pass",
                         nextIfCalmNegative: "SN_Act2_04_shaken"),
-                    C("Recite her lesson line: \"Light travels in straight lines.\"", "SN_Act2_04_line",
+                    C("Recite her lesson line: \"Light travels in straight lines, and so do stories.\"", "SN_Act2_04_line",
                         set: "recited_lesson", c: 0.3f, t: 0.2f),
                     C("Hide behind the folded chairs. Let it pass.", "SN_Act2_04_pass",
                         set: "hid_passed", c: 0.1f, b: -0.2f),
                 }),
 
             N("SN_Act2_04_stand", StorySpeaker.Shadow, StoryTrigger.None, 0,
-                "\"...kept. Kept it. Kept-\" It folds my name carefully, like paper, and sets it down between us. Down the aisle: a door I never once used. The back stairs. I know the way now.",
+                "\"...kept. Kept it. Kept-\" It folds my name carefully, like paper, and sets it down between us. Down the aisle: the back stairs, the door Amm Sayed always called \"just for the broom\". I know the way now.",
                 enterSet: "confronted_shadow,knows_backstairs", enterT: 0.3f),
 
             N("SN_Act2_04_shaken", StorySpeaker.Shadow, StoryTrigger.None, 0,
@@ -358,14 +358,14 @@ namespace LightShadow.Tools
                 enterSet: "angered_shadow", enterC: -0.3f),
 
             N("SN_Act2_04_line", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "I say it like a student who did the reading. Straight lines, even through walls. The Shadow thins to a smudge and is gone down the dark aisle."),
+                "I say it like the top of the class. Light travels in straight lines, and so do stories. The Shadow thins to a smudge and is gone down the dark aisle."),
 
             N("SN_Act2_04_pass", StorySpeaker.Nour, StoryTrigger.None, 0,
                 "Chalk static. Folded chairs. It passes close enough to read the absent look on its absent face. I hold still until the school forgets me again."),
 
             // ---------------- ACT III - DAWN ----------------
             N("SN_Act3_01", StorySpeaker.Nour, StoryTrigger.FuseRestored, 3,
-                "Fuse three. The staff room lights up row by row, and there is her mug beside the sink, and a note she left a colleague: \"Back Thursday - the kettle forgives you.\"",
+                "Fuse three. The staff room lights up row by row, and there is her mug beside the sink, and a note for a colleague: \"Back Thursday. Keep my tea warm.\"",
                 choices: new[]
                 {
                     C("Pour the cold tea out first. Then take the mug.", "SN_Act3_01b", set: "poured_tea", c: 0.2f, t: 0.2f),
@@ -380,10 +380,10 @@ namespace LightShadow.Tools
                 "The gate crank is live. The corridor to the front doors is a lit runway. The Shadow knows it too."),
 
             N("SN_Act3_03", StorySpeaker.Shadow, StoryTrigger.FragmentCollected, 6,
-                "Between me and the gate it has stopped pretending to be smoke. It is the school's whole forgetting, standing up: blank posters, erased names, a poem with its middle rubbed out.",
+                "Between me and the gate it has stopped pretending to be smoke. It is the school's whole forgetting, standing up: blank posters, unanswered names, a poem with its middle rubbed out.",
                 choices: new[]
                 {
-                    C("Say her name back to it. \"Her name was-\"", "SN_Act3_03_forgave",
+                    C("Call its roll for it, gently, name by name. \"Is anyone here?\"", "SN_Act3_03_forgave",
                         t: 0.3f, timed: true, seconds: 10f, timeout: "SN_Act3_03_pass",
                         nextIfCalmNegative: "SN_Act3_03_shaken"),
                     C("Erase it first. Swing the beam like an answer.", "SN_Act3_03_bold",
@@ -392,11 +392,11 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_Act3_03_forgave", StorySpeaker.Shadow, StoryTrigger.None, 0,
-                "\"...we kept everything. We kept-\" It holds its shape one moment longer, the way a class holds its breath before the bell. Then it lets the morning go.",
+                "\"...we kept everything. We kept-\" It holds its shape one moment longer, the way a class holds its breath before the bell. Then a hundred small voices, all at once: \"Present.\" It lets the morning go.",
                 enterSet: "confronted_shadow,forgave_shadow"),
 
             N("SN_Act3_03_shaken", StorySpeaker.Shadow, StoryTrigger.None, 0,
-                "The name comes out with holes in it. The Shadow leans close - courteous, terrible - and takes the holes as its fee.",
+                "The names come out with holes in them. The Shadow leans close, courteous and terrible, and takes the holes as its fee.",
                 enterSet: "confronted_shadow", enterC: -0.2f),
 
             N("SN_Act3_03_bold", StorySpeaker.Nour, StoryTrigger.None, 0,
@@ -424,7 +424,7 @@ namespace LightShadow.Tools
                 next: "SN_Act3_06"),
 
             N("SN_Act3_06", StorySpeaker.Mother, StoryTrigger.None, 0,
-                "Faster, habibti. The bell does not wait for the slow - and neither does the morning.",
+                "Yalla, habibti. The bell does not wait for the slow, and neither does the morning.",
                 next: "SN_Act3_08"),
 
             N("SN_Act3_07", StorySpeaker.Nour, StoryTrigger.None, 0,
@@ -432,7 +432,7 @@ namespace LightShadow.Tools
                 next: "SN_Act3_08"),
 
             N("SN_Act3_08", StorySpeaker.Nour, StoryTrigger.None, 0,
-                "The crank is cold and eager. Before I turn it: one promise, out loud, because the school is listening, and schools keep records.",
+                "The crank is cold and eager. Before I turn it: one promise, out loud, because the school is listening, and schools keep registers.",
                 choices: new[]
                 {
                     C("I'll keep the light on. For the ones who come after.", "SN_Act3_09", set: "promised_light", t: 0.2f),
@@ -441,11 +441,11 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_Act3_09", StorySpeaker.Mother, StoryTrigger.None, 0,
-                "Go on, then. Knowledge is the only light that follows a person into the dark."),
+                "Go on, then. What you learn is a lamp: the more you share it, the farther it lights."),
 
             // ---------------- ENDINGS (D13) ----------------
             N("SN_End_FullRecovery", StorySpeaker.System, StoryTrigger.None, 0,
-                "The gate closes behind her. The sky over the school turns from black to grey to a thin, clean gold.\n\nOn the pavement she opens the box: bookmark, paper, jasmine, note, programme, mug. Six small true things. She reads the lesson plans to the last page - the one line she has been climbing toward all night.\n\nAt a first-floor window the Shadow stands like a student kept after class, and watches the light walk away without her.\n\nKnowledge is the only light that follows a person into the dark. Tonight it followed Nour all the way out.",
+                "The gate closes behind her. The sky over Shubra turns from black to grey to a thin, clean gold, and the first call to prayer rolls over the rooftops.\n\nOn the pavement she opens the box: bookmark, paper, jasmine, note, programme, mug. Six small true things. She lays the riddle cards in the order her mother hid them, and they read as one sentence: \"What you learn is a lamp. Don't keep it in a drawer. Water it like jasmine. Read it aloud. Say every name. Share it, and it never runs out. Keep the light on for the ones who come after.\"\n\nShe calls the roll of the school, every name she can remember, up at the empty windows. From a first-floor window, one voice answers: \"Present.\" Then another. Then the whole building, like a morning assembly.\n\nKnowledge is the only light that follows a person into the dark, and it only grows when it is given away. Tonight it followed Nour all the way out.",
                 isEnding: true, endingId: "FullRecovery",
                 extraKeys: new[]
                 {
@@ -454,7 +454,7 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_End_PartialMemory", StorySpeaker.System, StoryTrigger.None, 0,
-                "The gate closes. The dawn is ordinary and enormous.\n\nThe box is not full. She can name the missing pieces - which is its own kind of remembering - and the pieces she has, she has read aloud, checked, and corrected, the way her mother taught her to study.\n\nSome of the voice is gone. Not all of it. Never all of it.\n\nShe carries the box home the way you carry a lit lamp through wind: close, and careful.",
+                "The gate closes. The dawn is ordinary and enormous.\n\nThe box is not full. She can name the missing pieces, which is its own kind of remembering, and the pieces she has, she has read aloud, checked, and corrected, the way her mother taught her to study. The sentence on the cards has gaps, but she can guess the words between them.\n\nSome of the voice is gone. Not all of it. Never all of it.\n\nShe carries the box home the way you carry a lit lamp through wind: close, and careful. At the corner she calls two names, and two voices answer.",
                 isEnding: true, endingId: "PartialMemory",
                 extraKeys: new[]
                 {
@@ -463,7 +463,7 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_End_HollowEscape", StorySpeaker.System, StoryTrigger.None, 0,
-                "The gate closes behind her with a sound like a full stop.\n\nShe came for six pieces of a person and left with a handful. The box is light. Light boxes are easy to run with; that is the trouble.\n\nBehind her the building opens its arms to the crews and gives up what it kept, and she will spend years half-remembering that there was something she meant to bring.\n\nThe morning is very bright and there is almost nothing in her hands.",
+                "The gate closes behind her with a sound like a full stop.\n\nShe came for six pieces of a person and left with a handful, and she read none of it aloud. The box is light. Light boxes are easy to run with; that is the trouble. What stays in a drawer, stays in the dark.\n\nBehind her the building opens its arms to the bulldozers and gives up what it kept, and she will spend years half-remembering that there was something she meant to bring.\n\nThe morning is very bright and there is almost nothing in her hands.",
                 isEnding: true, endingId: "HollowEscape",
                 extraKeys: new[]
                 {
@@ -472,7 +472,7 @@ namespace LightShadow.Tools
                 }),
 
             N("SN_End_Dawnless", StorySpeaker.System, StoryTrigger.None, 0,
-                "The corridor ends at the gate and the gate does not open fast enough. The crews' vans turn the corner. The sky does its morning work.\n\nThe Shadow reaches her not as a hand but as a hush: names gone quiet, a night folded up like a finished exam.\n\nShe wakes on the pavement with the box still shut, and the school - patient, gentle, terrible - keeps her mother's memory the way a library keeps a book nobody borrowed.\n\nDawn comes. It simply comes without her.",
+                "The corridor ends at the gate and the gate does not open fast enough. The bulldozers turn the corner. The sky does its morning work.\n\nThe Shadow reaches her not as a hand but as a hush: names gone quiet, a night folded up like a finished exam.\n\nShe wakes on the pavement with the box still shut, and the school, patient, gentle, terrible, keeps her mother's memory the way a library keeps a book nobody borrowed.\n\nDawn comes. It simply comes without her.",
                 isEnding: true, endingId: "Dawnless",
                 extraKeys: new[]
                 {

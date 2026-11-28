@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: The science wing is awake. One fuse box left, and the staff room that remembers
-    her red pen.
+  text: "The science wing is awake. One fuse box left, and the staff room where she drank her tea."
   localizationKeys: []
   choices: []
   nextNodeId: 

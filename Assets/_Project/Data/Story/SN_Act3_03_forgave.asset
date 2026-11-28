@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: '"...we kept everything. We kept-" It holds its shape one moment longer,
-    the way a class holds its breath before the bell. Then it lets the morning go.'
+  text: "\"...we kept everything. We kept-\" It holds its shape one moment longer, the way a class holds its breath before the bell. Then a hundred small voices, all at once: \"Present.\" It lets the morning go."
   localizationKeys: []
   choices: []
   nextNodeId: 

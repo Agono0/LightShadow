@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: The name comes out with holes in it. The Shadow leans close - courteous,
-    terrible - and takes the holes as its fee.
+  text: "The names come out with holes in them. The Shadow leans close, courteous and terrible, and takes the holes as its fee."
   localizationKeys: []
   choices: []
   nextNodeId: 

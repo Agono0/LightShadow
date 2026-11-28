@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: It answers with a name. Almost mine. The vowels are worn like stairs. "...N-oor.
-    Nour." It has been practicing.
+  text: "It answers with a name. Almost mine. The vowels are worn like old stairs. \"...N-oor. Nour.\" It has been practicing for years, alone."
   localizationKeys: []
   choices: []
   nextNodeId: 

@@ -1,5 +1,10 @@
 # LIGHT SHADOW — Branching Script (premium pass)
 
+> **2026-11-28: Egyptian rewrite.** The node text in `SceneBuilderStory.cs` and `Data/Story/SN_*.asset` was rewritten
+> (English key plus Egyptian-colloquial Arabic in `StoryStrings.cs`). Ids, flags, stats and routing below are unchanged, but
+> the quoted text below is the OLD wording. Current text: the C# content table. Voice: `VO_RECORDING_SHEET.csv`.
+
+
 Playable node script. This file is the human-readable twin of the content table in
 `Assets/_Project/Scripts/Tools/Editor/SceneBuilderStory.cs`, which builds every node below
 into `Assets/_Project/Data/Story/SN_*.asset` (idempotent, Q-style naming). English text is

@@ -19,11 +19,10 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: The gate slams behind me. Of course it does. Schools only open all the way
-    for the last time.
+  text: "The gate slams behind me. Of course it does. Our school only opens all the way on its last night."
   localizationKeys: []
   choices:
-  - text: 'Steady. Count the windows that still hold light: three.'
+  - text: "Breathe. Count the windows that still hold light: three."
     setFlags:
     - mood_steady
     requiredFlags: []
@@ -36,7 +35,7 @@ MonoBehaviour:
     isTimed: 0
     timeSeconds: 8
     timeoutNextId: 
-  - text: Walk like I'm only late for her class.
+  - text: "Walk like I'm late for first period, not for a demolition."
     setFlags:
     - mood_role
     requiredFlags: []
@@ -49,7 +48,7 @@ MonoBehaviour:
     isTimed: 0
     timeSeconds: 8
     timeoutNextId: 
-  - text: Say sorry to the dark. Quietly, so it knows my hands are empty.
+  - text: "Say bismillah, then sorry to the dark. Quietly, so it knows my hands are empty."
     setFlags:
     - mood_apology
     requiredFlags: []

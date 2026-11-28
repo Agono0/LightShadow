@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: 'A pressed-flower bookmark, left in a book she never re-shelved. Her hand
-    underneath: "Return by Thursday." I am four years late.'
+  text: "The bookmark, in a library book she never re-shelved. Her handwriting: \"Return by Thursday.\" What you borrow, you return by teaching it. I am four years late."
   localizationKeys: []
   choices:
   - text: Press it between the lesson plans. Where it belongs.

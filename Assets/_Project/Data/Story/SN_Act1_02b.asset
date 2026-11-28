@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: Six fragments, three fuse boxes, one gate. I know the shape of this night.
-    I have been studying for it my whole life.
+  text: "Six riddle cards, three fuse boxes, one gate. I know the shape of this night. She trained me for it every June."
   localizationKeys: []
   choices: []
   nextNodeId: 

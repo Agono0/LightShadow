@@ -19,11 +19,10 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 2
-  text: 'It stands in the assembly hall aisle with a roll call in its mouth. Names,
-    most of them worn past reading. One it has kept too well: mine.'
+  text: "It stands in the assembly hall aisle with the morning roll call in its mouth. Names, most of them worn past reading. The ones nobody ever answered. One it has kept too well: mine."
   localizationKeys: []
   choices:
-  - text: Answer it. "That one's mine. You can't have it."
+  - text: "Answer it like roll call. \"Present. That one's mine. You can't have it.\""
     setFlags: []
     requiredFlags: []
     blockedFlags: []
@@ -35,7 +34,7 @@ MonoBehaviour:
     isTimed: 1
     timeSeconds: 10
     timeoutNextId: SN_Act2_04_pass
-  - text: 'Recite her lesson line: "Light travels in straight lines."'
+  - text: "Recite her lesson line: \"Light travels in straight lines, and so do stories.\""
     setFlags:
     - recited_lesson
     requiredFlags: []

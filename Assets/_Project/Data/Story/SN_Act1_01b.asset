@@ -19,8 +19,7 @@ MonoBehaviour:
   requiredFlags: []
   blockedFlags: []
   speaker: 0
-  text: Three wings, three fuse boxes, six pieces of her. The crew comes at dawn.
-    All right. One room at a time.
+  text: "Three wings, three fuse boxes, and her last treasure hunt: riddle cards hidden all over the school. The bulldozers come at dawn. All right. One room at a time."
   localizationKeys: []
   choices: []
   nextNodeId: 
