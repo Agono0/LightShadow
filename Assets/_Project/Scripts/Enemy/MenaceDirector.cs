@@ -131,13 +131,23 @@ namespace LightShadow.Enemy
                 && enemy.sight != null && enemy.sight.HasLineOfSightCached();
             bool near = distance <= NearDistance;
 
-            float rise;
-            if (enemy.CurrentState == EnemyBehaviour.State.Chase) rise = ChaseRise;
-            else if (seen) rise = SeenRise;
-            else if (near) rise = NearRise;
-            else rise = -Decay;
+            return RiseFor(enemy.CurrentState == EnemyBehaviour.State.Chase, seen, near, enemy.IsAggressive,
+                ChaseRise, SeenRise, NearRise, Decay, DawnMultiplier);
+        }
 
-            return enemy.IsAggressive ? rise * DawnMultiplier : rise;
+        // The pressure rule as a pure function: chase beats seen beats near,
+        // else a slow decay (negative rise); the dawn multiplier scales all of
+        // them, so at dawn the decay is faster too.
+        public static float RiseFor(bool chasing, bool seen, bool near, bool aggressive,
+            float chaseRise, float seenRise, float nearRise, float decay, float dawnMultiplier)
+        {
+            float rise;
+            if (chasing) rise = chaseRise;
+            else if (seen) rise = seenRise;
+            else if (near) rise = nearRise;
+            else rise = -decay;
+
+            return aggressive ? rise * dawnMultiplier : rise;
         }
     }
 }

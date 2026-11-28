@@ -5,3 +5,4 @@
 - Docs: PROJECT_STATE rewritten to main 3f59142 (v0.1-playtest, story, voice, puzzles, saves, known issues, human-only list); TASKS credits and props items reconciled; ROADMAP pointer banner.
 - Peer-style note: nothing here was run in the editor. CI is the only signal.
 - Docs/PLAYTEST_CHECKLIST.md: controls table taken from the source plus a per-system checklist for people installing v0.1-playtest.
+- MenaceDirector.RiseFor: the pressure rule as a pure function; MeterAndMenaceTests cover BrightIdeaMeter arithmetic and beam mapping plus the menace rule and gauge restore.
