@@ -29,7 +29,14 @@ namespace LightShadow.Tests.Editor
         public void TearDown()
         {
             GameEvents.NoiseEmitted -= OnNoise;
-            foreach (GameObject go in spawned) if (go != null) Object.DestroyImmediate(go);
+            foreach (GameObject go in spawned)
+            {
+                if (go == null) continue;
+                // LitZone keeps a static registry; unregister before destroying.
+                LitZone zone = go.GetComponent<LitZone>();
+                if (zone != null) UnityMessages.Call(zone, "OnDisable");
+                Object.DestroyImmediate(go);
+            }
             spawned.Clear();
             if (config != null) Object.DestroyImmediate(config);
         }
