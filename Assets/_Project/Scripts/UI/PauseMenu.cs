@@ -49,6 +49,32 @@ namespace LightShadow.UI
             IsOpen = false;
         }
 
+        // Leaving the game (home button, alt-tab, a call) must not leave the
+        // wraith running: pause on the way out so the player returns to the
+        // pause card. Never stacks on an open overlay or a catch/escape fade.
+        public static bool ShouldAutoPause(bool alreadyOpen, bool overlayOpen, bool respawning, bool escaped)
+        {
+            return !alreadyOpen && !overlayOpen && !respawning && !escaped;
+        }
+
+        void AutoPauseIfNeeded()
+        {
+            GameManager game = GameManager.Instance;
+            if (game == null) return;
+            if (ShouldAutoPause(IsOpen, OverlayStack.AnyDismissable, game.IsRespawning, game.HasEscaped)) Open();
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (paused) AutoPauseIfNeeded();
+        }
+
+        void OnApplicationFocus(bool hasFocus)
+        {
+            // Editor focus flips are noisy; only a built player auto-pauses here.
+            if (!hasFocus && !Application.isEditor) AutoPauseIfNeeded();
+        }
+
         void Update()
         {
             if (!Input.GetKeyDown(KeyCode.Escape)) return;

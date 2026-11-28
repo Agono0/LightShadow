@@ -49,6 +49,7 @@ namespace LightShadow.Core
 
         bool respawning;
         bool escaped;
+        public bool HasEscaped { get { return escaped; } }
 
         // Doc 4.4: Act I recall -> Act II apply (one fuse) -> Act III mixed (all).
         public QuestionDifficulty CurrentDifficulty
