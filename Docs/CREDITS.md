@@ -101,6 +101,43 @@ Bundled OFL/Apache font set (`Assets/_Project/Fonts/`, license texts shipped in
   no third-party rights. The Pixabay primaries from `Docs/SOURCING_FONTS_MUSIC.md` remain pending
   manual download; they will be logged in `Docs/ASSET_LICENSES.md` and credited here when adopted.
 
+## Registry authors
+
+Every author in the asset registry (`Docs/ASSET_LICENSES.md`), credited
+once. CC0 needs no attribution; it is credited here anyway.
+
+- **ambientCG** (CC0 1.0) — T_UI_Kit_*
+- **AntumDeluge** (CC0 1.0) — SFX_CrateScrape_0.ogg
+- **artisticdude** (CC0 1.0) — SFX_ThrowWhoosh_0.ogg
+- **bart** (CC0 1.0) — Heartbeat sounds; SFX_GateCrank_0/1.ogg
+- **BMacZero** (CC0 1.0) — SFX_FlashlightBuzz_0.ogg; SFX_MirrorTurn_0/1.ogg, SFX_Crank_0..2.ogg
+- **Charlotte Baglioni** (CC0 1.0) — leafy_grass
+- **CleytonKauffman** (CC0 1.0) — SFX_PowerSurge_0.ogg
+- **colormass, Rico Cilliers** (CC0 1.0) — quatrefoil_jacquard_fabric
+- **congusbongus** (CC0 1.0) — Lost in a bad place; Abandoned passages; SFX_WraithAmbushStinger_0.ogg
+- **Dario Barresi, Dimitrios Savva** (CC0 1.0) — brushed_concrete
+- **Dimitrios Savva** (CC0 1.0) — dark_paneled_wood
+- **EZduzziteh** (CC0 1.0) — SFX_ShadowHiss_0.ogg
+- **Guillaume Monsergent** (CC0 1.0) — old_wood_floor
+- **iamoneabe** (CC0 1.0) — johnny whispers
+- **JaggedStone** (CC0 1.0) — AMB_NightWindDrips.ogg
+- **Kenney** (CC0 1.0) — T_DustMote.png; T_UI_Panel_Night.png, T_UI_Button_Night.png
+- **Kenney (kenney.nl)** (CC0 1.0) — Kenney Furniture Kit; Kenney Nature Kit; Kenney Graveyard Kit; Kenney Blocky Characters; Kenney Interface Sounds; Kenney Impact Sounds; Kenney RPG Audio; SFX_ChalkWrite_0..2.ogg, SFX_UIPaperTap_0/1.ogg; SFX_GlassShard_0/1.ogg
+- **mikeask** (CC0 1.0) — SFX_Breath_Tired.ogg
+- **Nocturnal_Vanguard (AuraVoice)** (CC0 1.0) — SFX_HurtHit_0.ogg; SFX_HurtHeavy_0.ogg
+- **pauliuw** (CC0 1.0) — SFX_DoorLockedRattle_0.ogg
+- **primbal** (CC0 1.0) — horror breathing
+- **Quaternius** (CC0 1.0) — SM_Key.glb; SM_Medkit.glb; SM_Crate.glb; SM_Book.glb; SM_Bottle.glb; SM_Brick.glb; SM_DoorProp.glb; SM_TorchBody.glb
+- **qubodup** (CC0 1.0) — qubodup Ghost Moans; SFX_WraithBreathNear_0.ogg
+- **Rob Tuytel** (CC0 1.0) — grey_plaster; floor_tiles_02; metal_plate_02
+- **rubberduck** (CC0 1.0) — 100 CC0 metal and wood SFX; SFX_ThrowImpactSoft_0.ogg; SFX_ThrowImpactHard_0.ogg; SFX_KeyPickup_0.ogg; SFX_DoorUnlock_0.ogg
+- **Ruhinre** (CC0 1.0) — SFX_WraithRoam_0.ogg
+- **sketchman3** (CC0 1.0) — wind whoosh loop
+- **tcarisland (https://opengameart.org/users/tcarisland)** (CC-BY 3.0) — Abandoned Building Ambience
+- **themightyglider** (CC0 1.0) — electric buzz
+- **TinyWorlds** (CC0 1.0) — SFX_FootstepWood_5/6/7, SFX_FootstepLeaves_0/1, SFX_FootstepGravel_0, SFX_FootstepMud_0
+- **wolfgang** (CC0 1.0) — crickets ambient noise
+
 ## Team
 
 - **LIGHT SHADOW** by the **LightShadow Team**.
