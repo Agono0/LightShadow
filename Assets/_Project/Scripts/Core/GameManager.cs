@@ -71,6 +71,8 @@ namespace LightShadow.Core
             SaveSystem.SaveApplied += ApplyEnemyState;
             SaveSystem.SaveCaptured += CaptureAnswers;
             SaveSystem.SaveApplied += ApplyAnswers;
+            // Gentle help for a player who has not progressed for minutes.
+            if (GetComponent<StuckNudgeRunner>() == null) gameObject.AddComponent<StuckNudgeRunner>();
             if (config == null)
             {
                 // So the game still runs if the asset was never assigned.
