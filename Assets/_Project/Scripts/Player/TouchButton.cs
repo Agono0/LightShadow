@@ -8,7 +8,7 @@ namespace LightShadow.Player
     // no code changes needed to re-purpose a button in the mobile HUD.
     public class TouchButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
-        public enum Kind { SprintHold, CrouchToggle, Flashlight, Interact, Pause, Objectives, CrankHold, BreathHold, Medkit, Throw, Inventory }
+        public enum Kind { SprintHold, CrouchToggle, Flashlight, Interact, Pause, Objectives, CrankHold, BreathHold, Medkit, Throw, Inventory, Hint }
 
         [Header("Wiring")]
         public Kind kind;
@@ -135,6 +135,14 @@ namespace LightShadow.Player
                     // Opens or closes the inventory screen (audit 5.3 wiring);
                     // the screen gates itself against dialogue, pause, quiz.
                     LightShadow.Contrib.Abdelraouf.InventoryScreen.InventoryScreenUI.Toggle();
+                    break;
+                case Kind.Hint:
+                    // Same request as the H key (cooldown and the settings
+                    // toggle apply); the hint shows through the hint log UI.
+                    if (LightShadow.Contrib.Abdelraouf.Hints.HintService.Instance != null)
+                    {
+                        LightShadow.Contrib.Abdelraouf.Hints.HintService.Instance.RequestHint();
+                    }
                     break;
                 case Kind.Medkit:
                     // Two-hit health (user brief 2026-11-27): medkits are the

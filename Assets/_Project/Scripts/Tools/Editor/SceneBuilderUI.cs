@@ -351,6 +351,10 @@ namespace LightShadow.Tools
             AddMobileButton(mobileRoot.transform, "BagButton", "BAG", TouchButton.Kind.Inventory,
                 new Vector2(-754f, 56f), 92f, 18);
 
+            // Hint on touch (was keyboard H and, since #156, pad D-pad down only).
+            AddMobileButton(mobileRoot.transform, "HintButton", "HINT", TouchButton.Kind.Hint,
+                new Vector2(-496f, 168f), 92f, 18);
+
             mobileRoot.AddComponent<TouchControlsScaler>();
 
             mobileRoot.SetActive(false);
