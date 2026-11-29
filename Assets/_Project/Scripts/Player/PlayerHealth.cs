@@ -130,21 +130,27 @@ namespace LightShadow.Player
         // moved to M (audit: H/F key conflicts).
         public const KeyCode MedkitKey = KeyCode.M;
 
+        // Desktop key and gamepad D-pad up share this: use a medkit and say so,
+        // or say why not (only when hurt, so a full-health tap stays quiet).
+        public bool UseMedkitWithMessage()
+        {
+            if (TryUseMedkit())
+            {
+                if (GameManager.Instance != null) GameManager.Instance.ShowMessage("Medkit used. Back on her feet.", 3f);
+                return true;
+            }
+            if (GameManager.Instance != null && HitsRemaining < MaxHits)
+            {
+                GameManager.Instance.ShowMessage("No medkit. They are rare - some puzzles hide one.", 3f);
+            }
+            return false;
+        }
+
         void Update()
         {
             // Desktop hotkey; the mobile MEDKIT button calls TryUseMedkit
             // through TouchButton.Kind.Medkit.
-            if (Input.GetKeyDown(MedkitKey))
-            {
-                if (TryUseMedkit())
-                {
-                    if (GameManager.Instance != null) GameManager.Instance.ShowMessage("Medkit used. Back on her feet.", 3f);
-                }
-                else if (GameManager.Instance != null && HitsRemaining < MaxHits)
-                {
-                    GameManager.Instance.ShowMessage("No medkit. They are rare - some puzzles hide one.", 3f);
-                }
-            }
+            if (Input.GetKeyDown(MedkitKey)) UseMedkitWithMessage();
         }
     }
 }

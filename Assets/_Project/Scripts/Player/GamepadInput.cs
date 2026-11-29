@@ -1,4 +1,7 @@
+using LightShadow.Contrib.Abdelraouf.Hints;
+using LightShadow.Contrib.Abdelraouf.InventoryScreen;
 using LightShadow.Core;
+using LightShadow.Gameplay;
 using LightShadow.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +17,9 @@ namespace LightShadow.Player
     // Mapping: left stick = move, right stick = look, A/cross = interact,
     // X/square = flashlight, LB/RB = sprint (either), stick click = crouch toggle,
     // Start = pause (the same PauseMenu.Toggle() the touch pause button uses),
-    // Select/Back = objectives list (the Tab key / touch TASKS button).
+    // Select/Back = objectives list (the Tab key / touch TASKS button),
+    // D-pad up = medkit (M), D-pad right = inventory (I), D-pad down = hint (H),
+    // left trigger = throw the carried prop (F).
     //
     // Allocation: zero per frame. Sticks are read with ReadValue() into reused
     // fields; no LINQ, no closures, no per-frame allocations.
@@ -117,6 +122,19 @@ namespace LightShadow.Player
             {
                 HUDController.Instance.ToggleObjectives();
             }
+
+            // ---- Medkit, inventory, hint, throw: the keyboard-only actions, so a
+            // pad player is never locked out of healing, items, hints or throws.
+            if (pad.dpad.up.wasPressedThisFrame && PlayerHealth.Instance != null)
+            {
+                PlayerHealth.Instance.UseMedkitWithMessage();
+            }
+            if (pad.dpad.right.wasPressedThisFrame) InventoryScreenUI.Toggle();
+            if (pad.dpad.down.wasPressedThisFrame && HintService.Instance != null)
+            {
+                HintService.Instance.RequestHint();
+            }
+            if (pad.leftTrigger.wasPressedThisFrame) ThrowableProp.ThrowCarried();
 
             // ---- Flashlight (X/square): same Toggle() as the HUD button.
             if (pad.buttonWest.wasPressedThisFrame)
