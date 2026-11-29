@@ -62,7 +62,7 @@ Anything marked "unverified" has never been looked at by a person.
 - **Quality.** Low to Ultra tiers with auto-detect, dynamic resolution, 120 FPS Windows and
   refresh-clamped Android (D8). Gamepad layer alongside classic Input (D7).
 - **Credits.** The main-menu credits panel renders `Docs/CREDITS.md` at scene build time.
-- **Tests.** About 360 EditMode test cases in 78 files under `Tests/Editor`, including story
+- **Tests.** About 700 EditMode test cases (707 on the 2026-11-29 CI run) across `Tests/Editor` and the Contrib test folders, including story
   graph validation, asset coverage for the Arabic voice set, save hardening and restore,
   puzzle and enemy policies. CI workflow `build.yml` runs fast-checks, EditMode tests, the
   Windows build and both Android ABIs in parallel, and a release job on tags.
