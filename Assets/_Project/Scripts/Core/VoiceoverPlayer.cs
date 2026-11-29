@@ -83,6 +83,32 @@ namespace LightShadow.Core
             return true;
         }
 
+        // True when a clip for this line exists in the current locale (loads and
+        // caches it, never plays, never cuts the current voice). Lets event
+        // cues skip lines that have no recording yet without the Stop() side
+        // effect of a failed Play().
+        public static bool Has(string lineId)
+        {
+            if (string.IsNullOrEmpty(lineId)) return false;
+            EnsureLocale();
+            if (clips.ContainsKey(lineId)) return true;
+            if (missing.Contains(lineId)) return false;
+            AudioClip clip = Resources.Load<AudioClip>(VoRoot + "/" + loadedLocale + "/" + lineId);
+            if (clip == null) { missing.Add(lineId); return false; }
+            clips[lineId] = clip;
+            return true;
+        }
+
+        // True while a voice clip is still talking (story line, cue or ending).
+        public static bool IsSpeaking
+        {
+            get
+            {
+                AudioManager m = AudioManager.Instance;
+                return m != null && m.voiceSource != null && m.voiceSource.isPlaying;
+            }
+        }
+
         public static void Stop()
         {
             if (AudioManager.Instance != null) AudioManager.Instance.StopVoice();
