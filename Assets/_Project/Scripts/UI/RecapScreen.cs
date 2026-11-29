@@ -88,7 +88,9 @@ namespace LightShadow.UI
 
             if (statsText != null)
             {
-                statsText.text = BuildStats(answers);
+                string runLine = LightShadow.Gameplay.RunStatsDirector.Current.SummaryLine(arabic);
+                statsText.text = BuildStats(answers)
+                    + (string.IsNullOrEmpty(runLine) ? "" : "\n" + runLine);
                 statsText.font = font;
             }
 
