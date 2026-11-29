@@ -20,7 +20,7 @@ namespace LightShadow.Tests.Editor
                 string[] cols = raw.Trim().Trim('|').Split('|');
                 for (int i = 0; i < cols.Length; i++) cols[i] = cols[i].Trim();
                 if (cols[0].StartsWith("Asset")) { header = cols; continue; }
-                if (header == null || cols.Length != header.Length) continue;
+                if (header == null || cols.Length != header.Length || cols[0].StartsWith("---")) continue;
                 int a = System.Array.IndexOf(header, "Author");
                 int l = System.Array.IndexOf(header, "License");
                 if (a < 0 || l < 0) continue;
