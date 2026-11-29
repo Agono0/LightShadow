@@ -52,7 +52,8 @@ namespace LightShadow.Tests.Editor
         [TearDown]
         public void TearDown()
         {
-            if (host != null) Object.DestroyImmediate(host); // OnDestroy unsubscribes + releases the lock
+            if (ui != null) UnityMessages.Call(ui, "OnDestroy"); // unsubscribes + releases the lock
+            if (host != null) Object.DestroyImmediate(host);
             OverlayStack.ResetAll(false);
             Localization.SetLanguage(originalLanguage);
         }
@@ -219,6 +220,7 @@ namespace LightShadow.Tests.Editor
         public void Destroy_WhileOpen_ReleasesTheLock_AndClearsInstance()
         {
             Open("1234");
+            UnityMessages.Call(ui, "OnDestroy"); // EditMode does not run OnDestroy for script-added components
             Object.DestroyImmediate(host);
             host = null;
             Assert.IsFalse(OverlayStack.Holds("CodeLockUI"));
