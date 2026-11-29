@@ -60,6 +60,7 @@ namespace LightShadow.UI
             Inventory.ItemAdded += OnObjectiveInputChanged;
             Inventory.ItemRemoved += OnObjectiveInputChanged;
             GameEvents.PuzzleSolved += OnObjectiveInputChanged;
+            GameEvents.ChapterProgressed += OnObjectiveInputChanged;
             ApplyLanguageUI();
         }
 
@@ -110,6 +111,7 @@ namespace LightShadow.UI
             Inventory.ItemAdded -= OnObjectiveInputChanged;
             Inventory.ItemRemoved -= OnObjectiveInputChanged;
             GameEvents.PuzzleSolved -= OnObjectiveInputChanged;
+            GameEvents.ChapterProgressed -= OnObjectiveInputChanged;
 
             if (Instance == this) Instance = null;
 
@@ -355,6 +357,8 @@ namespace LightShadow.UI
             builder.AppendLine(Localization.Format(lines[1], gm.FragmentsCollected, GameManager.FragmentTarget));
             builder.AppendLine(Localization.TrPresent(lines[2]));
             builder.Append(Localization.TrPresent(lines[3]));
+            string side = LightShadow.Gameplay.SideChapterDirector.HudLine();
+            if (!string.IsNullOrEmpty(side)) builder.AppendLine().Append(side);
 
             objectivesText.text = builder.ToString();
         }

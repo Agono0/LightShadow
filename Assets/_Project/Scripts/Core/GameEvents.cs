@@ -51,6 +51,12 @@ namespace LightShadow.Core
         // (1 = a kind message, 2 = meter floor and a hint).
         public static event Action<int> AssistGiven;
 
+        // A side chapter step advanced or finished. Payload: chapter id.
+        public static event Action<string> ChapterProgressed;
+
+        // A side chapter was completed. Payload: chapter id.
+        public static event Action<string> ChapterCompleted;
+
         // A wing puzzle was solved. Payload: puzzle id (PuzzleBase.puzzleId).
         public static event Action<string> PuzzleSolved;
 
@@ -131,6 +137,16 @@ namespace LightShadow.Core
         public static void RaiseAssistGiven(int level)
         {
             AssistGiven?.Invoke(level);
+        }
+
+        public static void RaiseChapterProgressed(string chapterId)
+        {
+            ChapterProgressed?.Invoke(chapterId);
+        }
+
+        public static void RaiseChapterCompleted(string chapterId)
+        {
+            ChapterCompleted?.Invoke(chapterId);
         }
 
         public static void RaisePuzzleSolved(string puzzleId)

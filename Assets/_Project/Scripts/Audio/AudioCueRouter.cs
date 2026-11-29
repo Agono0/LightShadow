@@ -97,6 +97,7 @@ namespace LightShadow.Audio
 
         void Fire(string trigger)
         {
+            GameTriggerBus.Raise(trigger);
             bool voicePlayed = false;
             foreach (CueRule rule in AudioCueTable.Match(rules, trigger))
             {
