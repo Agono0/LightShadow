@@ -13,7 +13,8 @@ namespace LightShadow.Player
     //
     // Mapping: left stick = move, right stick = look, A/cross = interact,
     // X/square = flashlight, LB/RB = sprint (either), stick click = crouch toggle,
-    // Start = pause (the same PauseMenu.Toggle() the touch pause button uses).
+    // Start = pause (the same PauseMenu.Toggle() the touch pause button uses),
+    // Select/Back = objectives list (the Tab key / touch TASKS button).
     //
     // Allocation: zero per frame. Sticks are read with ReadValue() into reused
     // fields; no LINQ, no closures, no per-frame allocations.
@@ -110,6 +111,13 @@ namespace LightShadow.Player
                 InteractionRaycaster.Instance.PressInteract();
             }
 
+            // ---- Objectives (Select/Back): same ToggleObjectives() as Tab and the
+            // touch TASKS button, so a pad player can always ask "what now?".
+            if (pad.selectButton.wasPressedThisFrame && HUDController.Instance != null)
+            {
+                HUDController.Instance.ToggleObjectives();
+            }
+
             // ---- Flashlight (X/square): same Toggle() as the HUD button.
             if (pad.buttonWest.wasPressedThisFrame)
             {
@@ -124,9 +132,16 @@ namespace LightShadow.Player
         // Radial dead zone: rescales the usable range to 0-1 after the cut.
         Vector2 ApplyDeadZone(Vector2 stick)
         {
+            return ApplyDeadZone(stick, stickDeadZone);
+        }
+
+        // Pure form of the dead zone so it can be tested without a gamepad.
+        public static Vector2 ApplyDeadZone(Vector2 stick, float deadZone)
+        {
+            deadZone = Mathf.Clamp(deadZone, 0f, 0.95f);
             float magnitude = stick.magnitude;
-            if (magnitude <= stickDeadZone) return Vector2.zero;
-            float rescaled = (magnitude - stickDeadZone) / (1f - stickDeadZone);
+            if (magnitude <= deadZone) return Vector2.zero;
+            float rescaled = Mathf.Min(1f, (magnitude - deadZone) / (1f - deadZone));
             return stick * (rescaled / magnitude);
         }
     }
