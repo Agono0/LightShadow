@@ -58,6 +58,7 @@ namespace LightShadow.Tests.Editor
         [TearDown]
         public void TearDown()
         {
+            if (ui != null) UnityMessages.Call(ui, "OnDestroy");
             if (host != null) Object.DestroyImmediate(host);
             OverlayStack.ResetAll(false);
             Localization.SetLanguage(originalLanguage);
@@ -236,6 +237,7 @@ namespace LightShadow.Tests.Editor
         public void Destroy_WhileOpen_ReleasesTheLock_AndClearsInstance()
         {
             Open();
+            UnityMessages.Call(ui, "OnDestroy"); // EditMode does not run OnDestroy for script-added components
             Object.DestroyImmediate(host);
             host = null;
             Assert.IsFalse(OverlayStack.Holds("OrderUI"));
