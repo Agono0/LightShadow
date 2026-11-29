@@ -100,6 +100,7 @@ namespace LightShadow.UI
             {
                 if (stepButtons[i] == null) continue;
                 stepButtons[i].onClick.RemoveAllListeners();
+                stepButtons[i].interactable = true; // a reopened board starts with every step live
                 int button = i;
                 stepButtons[i].onClick.AddListener(() => Tap(button));
             }
