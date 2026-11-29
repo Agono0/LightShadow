@@ -138,7 +138,8 @@ namespace LightShadow.Systems
             if (poolRoot == null)
             {
                 GameObject root = new GameObject("ObjectPools");
-                UnityEngine.Object.DontDestroyOnLoad(root);
+                // DontDestroyOnLoad throws outside play mode (EditMode tests, editor tools).
+                if (Application.isPlaying) UnityEngine.Object.DontDestroyOnLoad(root);
                 poolRoot = root.transform;
             }
             return poolRoot;

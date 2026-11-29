@@ -2,26 +2,21 @@ using System.Collections.Generic;
 using LightShadow.Systems;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.TestTools;
 
 namespace LightShadow.Tests.Editor
 {
     // ObjectPool: reuse, park/unpark state, double-release safety (an instance
     // handed to two callers is the bug the audit guarded against), capacity
     // growth past the initial ring, and null tolerance. The pool root calls
-    // DontDestroyOnLoad, which Unity complains about in EditMode, so failing
-    // log messages are ignored for this fixture only.
+    // DontDestroyOnLoad only in play mode (it throws in EditMode).
     public class ObjectPoolTests
     {
         readonly List<GameObject> spawned = new List<GameObject>();
-        bool ignoreBefore;
         Light prefab;
 
         [SetUp]
         public void SetUp()
         {
-            ignoreBefore = LogAssert.ignoreFailingMessages;
-            LogAssert.ignoreFailingMessages = true;
             GameObject go = new GameObject("PoolPrefab" + spawned.Count);
             spawned.Add(go);
             prefab = go.AddComponent<Light>();
@@ -32,7 +27,6 @@ namespace LightShadow.Tests.Editor
         {
             foreach (GameObject go in spawned) if (go != null) Object.DestroyImmediate(go);
             spawned.Clear();
-            LogAssert.ignoreFailingMessages = ignoreBefore;
         }
 
         Light Get() { Light l = ObjectPool.Get(prefab); spawned.Add(l.gameObject); return l; }
