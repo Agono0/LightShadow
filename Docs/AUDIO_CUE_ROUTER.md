@@ -24,6 +24,9 @@ It is created at runtime in the School scene, so no scene edit is involved.
 | `enemy_state:<State>` | `GameEvents.EnemyStateChanged` (Patrol, Stalk, Chase, Repelled, Investigate, ForcedCooldown, Search, Ambush) |
 | `menace_high` / `menace_calm` | menace gauge crossing 70% up / 40% down (hysteresis) |
 | `caught`, `fuse_restored`, `gate_powered`, `dawn` | matching `GameEvents` |
+| `hide_survived` | `GameEvents.HideSurvived` (survived a whole Shadow search while hidden) |
+| `item_added:<itemId>` | `Inventory.ItemAdded` |
+| `assist_given:<level>` | `GameEvents.AssistGiven` (1 = message, 2 = meter floor and hint) |
 
 ## Changing the table without code
 
@@ -51,6 +54,10 @@ exists the cue is skipped silently. Lines are short, in Nour's whispered voice.
 | VO_Cue_Caught | caught | No, not again... | لا، ليس مرة أخرى... |
 | VO_Cue_FuseRestored | fuse restored | Power's coming back. | عادت الكهرباء. |
 | VO_Cue_GatePowered | gate powered | The gate is alive. Go. | البوابة تعمل. هيا. |
+| VO_Cue_HideSurvived | survived a search | It's gone. Breathe. | ذهب. تنفّسي. |
+| VO_Cue_FoundMedkit | picked up a medkit | A medkit. Thank goodness. | حقيبة إسعاف. الحمد لله. |
+| VO_Cue_FoundMasterKey | picked up the master key | The master key. | المفتاح الرئيسي. |
+| VO_Cue_AssistHelp | assist step 2 | Okay. Okay. Again. | حسنًا. حسنًا. مرة أخرى. |
 | VO_Cue_Dawn | dawn starts | Light. Almost out. | ضوء. أوشكتُ على الخروج. |
 
 The wording is a draft by the agent for the owner to rewrite; Arabic is the shipped

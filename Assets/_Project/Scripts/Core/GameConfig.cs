@@ -30,6 +30,14 @@ namespace LightShadow.Core
         [Tooltip("Bright Idea Meter penalty for a wrong puzzle move. 0 = no penalty.")]
         public float puzzleWrongMeterPenalty = 0f;
 
+        [Header("Adaptive assist (repeated catches)")]
+        [Tooltip("Strikes taken since the last checkpoint before a kind message appears. 0 = assist off.")]
+        public int assistOfferStrikes = 3;
+        [Tooltip("Strikes since the last checkpoint before the meter floor and a hint. Must be above the offer count.")]
+        public int assistHelpStrikes = 5;
+        [Tooltip("Bright Idea Meter floor (0-1 of max) granted by the help step.")]
+        public float assistMeterFloor = 0.5f;
+
         [Header("Hide-and-seek beat")]
         [Tooltip("Bright Idea Meter reward for staying hidden through a whole Shadow search. 0 = no reward.")]
         public float hideSurvivalMeterBonus = 12f;

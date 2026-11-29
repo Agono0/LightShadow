@@ -63,6 +63,18 @@ namespace LightShadow.Tests.Editor
             }
         }
 
+        [Test]
+        public void DefaultTable_HasTheHideItemAndAssistCues()
+        {
+            CueRule[] rules = AudioCueTable.Parse(AudioCueTable.DefaultJson);
+            Assert.AreEqual(1, AudioCueTable.Match(rules, "hide_survived").Count);
+            Assert.AreEqual(1, AudioCueTable.Match(rules, "item_added:medkit").Count);
+            Assert.AreEqual(1, AudioCueTable.Match(rules, "item_added:master_key").Count);
+            Assert.AreEqual(1, AudioCueTable.Match(rules, "assist_given:2").Count);
+            Assert.AreEqual(0, AudioCueTable.Match(rules, "item_added:battery").Count, "only listed items speak");
+            Assert.AreEqual(0, AudioCueTable.Match(rules, "assist_given:1").Count);
+        }
+
         // ---- parse ----------------------------------------------------------
         [Test]
         public void Parse_BadInput_GivesAnEmptyTable()

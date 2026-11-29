@@ -47,6 +47,10 @@ namespace LightShadow.Core
         // Payload: how many searches she has survived this run.
         public static event Action<int> HideSurvived;
 
+        // Adaptive assist stepped in after repeated catches. Payload: assist level
+        // (1 = a kind message, 2 = meter floor and a hint).
+        public static event Action<int> AssistGiven;
+
         // A wing puzzle was solved. Payload: puzzle id (PuzzleBase.puzzleId).
         public static event Action<string> PuzzleSolved;
 
@@ -122,6 +126,11 @@ namespace LightShadow.Core
         public static void RaiseHideSurvived(int count)
         {
             HideSurvived?.Invoke(count);
+        }
+
+        public static void RaiseAssistGiven(int level)
+        {
+            AssistGiven?.Invoke(level);
         }
 
         public static void RaisePuzzleSolved(string puzzleId)

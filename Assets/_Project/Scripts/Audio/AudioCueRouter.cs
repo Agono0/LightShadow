@@ -49,6 +49,9 @@ namespace LightShadow.Audio
             GameEvents.FuseRestored += OnFuse;
             GameEvents.GatePowered += OnGate;
             GameEvents.DawnStarted += OnDawn;
+            GameEvents.HideSurvived += OnHideSurvived;
+            Inventory.ItemAdded += OnItemAdded;
+            GameEvents.AssistGiven += OnAssist;
         }
 
         void OnDisable()
@@ -61,6 +64,9 @@ namespace LightShadow.Audio
             GameEvents.FuseRestored -= OnFuse;
             GameEvents.GatePowered -= OnGate;
             GameEvents.DawnStarted -= OnDawn;
+            GameEvents.HideSurvived -= OnHideSurvived;
+            Inventory.ItemAdded -= OnItemAdded;
+            GameEvents.AssistGiven -= OnAssist;
         }
 
         void OnDestroy()
@@ -76,6 +82,9 @@ namespace LightShadow.Audio
         void OnFuse(int a, int b) { Fire("fuse_restored"); }
         void OnGate() { Fire("gate_powered"); }
         void OnDawn() { Fire("dawn"); }
+        void OnAssist(int level) { Fire("assist_given:" + level); }
+        void OnHideSurvived(int count) { Fire("hide_survived"); }
+        void OnItemAdded(string itemId) { Fire("item_added:" + itemId); }
 
         void Update()
         {

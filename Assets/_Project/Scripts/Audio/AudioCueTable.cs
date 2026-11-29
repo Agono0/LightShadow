@@ -13,7 +13,8 @@ namespace LightShadow.Audio
     // Triggers (the string the router builds from a game event):
     //   puzzle_solved:<puzzleId> | puzzle_solved:*   puzzle_failed:*   hint_used:*
     //   enemy_state:<StateName>  menace_high   menace_calm   caught   dawn
-    //   fuse_restored   gate_powered   escape
+    //   fuse_restored   gate_powered   hide_survived   item_added:<itemId>   assist_given:<level>
+    //   (escape is reserved; nothing raises it yet)
     // Matching is exact first, then the "<prefix>:*" wildcard.
     [Serializable]
     public class CueRule
@@ -54,6 +55,10 @@ namespace LightShadow.Audio
  {""trigger"":""fuse_restored"",""kind"":""voice"",""id"":""VO_Cue_FuseRestored"",""cooldown"":20,""chance"":1},
  {""trigger"":""gate_powered"",""kind"":""voice"",""id"":""VO_Cue_GatePowered"",""cooldown"":20,""chance"":1},
  {""trigger"":""dawn"",""kind"":""voice"",""id"":""VO_Cue_Dawn"",""cooldown"":20,""chance"":1},
+ {""trigger"":""hide_survived"",""kind"":""voice"",""id"":""VO_Cue_HideSurvived"",""cooldown"":60,""chance"":1},
+ {""trigger"":""assist_given:2"",""kind"":""voice"",""id"":""VO_Cue_AssistHelp"",""cooldown"":120,""chance"":1},
+ {""trigger"":""item_added:medkit"",""kind"":""voice"",""id"":""VO_Cue_FoundMedkit"",""cooldown"":60,""chance"":1},
+ {""trigger"":""item_added:master_key"",""kind"":""voice"",""id"":""VO_Cue_FoundMasterKey"",""cooldown"":60,""chance"":1},
  {""trigger"":""menace_high"",""kind"":""sfx"",""id"":""SFX_BuildingCreak"",""volume"":0.8,""cooldown"":45,""chance"":0.7},
  {""trigger"":""puzzle_failed:*"",""kind"":""sfx"",""id"":""SFX_WindBrokenGlass"",""volume"":0.5,""cooldown"":30,""chance"":0.25}
 ]}";
