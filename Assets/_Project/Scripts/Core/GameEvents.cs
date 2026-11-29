@@ -43,6 +43,10 @@ namespace LightShadow.Core
         // Search 6). Raised from EnemyBehaviour.EnterState.
         public static event Action<int> EnemyStateChanged;
 
+        // Nour stayed hidden through a whole Shadow search (hide-and-seek beat).
+        // Payload: how many searches she has survived this run.
+        public static event Action<int> HideSurvived;
+
         // A wing puzzle was solved. Payload: puzzle id (PuzzleBase.puzzleId).
         public static event Action<string> PuzzleSolved;
 
@@ -113,6 +117,11 @@ namespace LightShadow.Core
         public static void RaiseEnemyStateChanged(int state)
         {
             EnemyStateChanged?.Invoke(state);
+        }
+
+        public static void RaiseHideSurvived(int count)
+        {
+            HideSurvived?.Invoke(count);
         }
 
         public static void RaisePuzzleSolved(string puzzleId)

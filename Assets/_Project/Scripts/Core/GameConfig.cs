@@ -30,6 +30,10 @@ namespace LightShadow.Core
         [Tooltip("Bright Idea Meter penalty for a wrong puzzle move. 0 = no penalty.")]
         public float puzzleWrongMeterPenalty = 0f;
 
+        [Header("Hide-and-seek beat")]
+        [Tooltip("Bright Idea Meter reward for staying hidden through a whole Shadow search. 0 = no reward.")]
+        public float hideSurvivalMeterBonus = 12f;
+
         [Header("Flashlight And Battery (Doc 4.2, 4.5)")]
         public float batterySeconds = 300f;
         public float batteryPickupFraction = 0.5f;
