@@ -833,7 +833,11 @@ namespace LightShadow.Tools
             fixture.transform.localPosition = new Vector3(0f, 0.08f, 0f);
 
             Light light = CreatePointLight(go.transform, "Light", new Vector3(0f, -0.15f, 0f), color, intensity, range, false);
-            if (flicker && light != null) light.gameObject.AddComponent<LightFlicker>();
+            if (flicker && light != null)
+            {
+                // Emergency lamps react to the hidden menace gauge (horror lighting).
+                light.gameObject.AddComponent<LightFlicker>().menaceReactive = true;
+            }
             return go;
         }
 
