@@ -44,6 +44,22 @@ namespace LightShadow.Gameplay
         public ChapterDef[] chapters = new ChapterDef[0];
     }
 
+    // Save blob: step counts per chapter id. Matched by id and step index on
+    // load, so editing the JSON between saves cannot shift progress onto the
+    // wrong chapter; unknown ids and out-of-range steps are dropped.
+    [Serializable]
+    public class ChapterSaveEntry
+    {
+        public string id = "";
+        public int[] steps = new int[0];
+    }
+
+    [Serializable]
+    public class ChapterSaveState
+    {
+        public ChapterSaveEntry[] chapters = new ChapterSaveEntry[0];
+    }
+
     public static class SideChapterData
     {
         public const string ResourcePath = "Chapters/side_chapters";
@@ -61,7 +77,13 @@ namespace LightShadow.Gameplay
   ""doneAr"":""يدان ثابتتان: اكتملت. ضوؤك ثابت."",
   ""steps"":[
    {""trigger"":""puzzle_solved:*"",""count"":4,""textEn"":""Solve four puzzles"",""textAr"":""حلّي أربعة ألغاز""},
-   {""trigger"":""fuse_restored"",""count"":2,""textEn"":""Restore two fuse boxes"",""textAr"":""أعيدي صندوقَي مصاهر""}]}
+   {""trigger"":""fuse_restored"",""count"":2,""textEn"":""Restore two fuse boxes"",""textAr"":""أعيدي صندوقَي مصاهر""}]},
+ {""id"":""close_calls"",""titleEn"":""Close Calls"",""titleAr"":""نجاة بصعوبة"",""meterReward"":30,
+  ""doneEn"":""Close Calls: done. You know how to disappear."",
+  ""doneAr"":""نجاة بصعوبة: اكتملت. تعرفين كيف تختفين."",
+  ""steps"":[
+   {""trigger"":""hide_survived"",""count"":2,""textEn"":""Survive two searches in hiding"",""textAr"":""انجي من عمليتَي بحث وأنتِ مختبئة""},
+   {""trigger"":""item_added:*"",""count"":3,""textEn"":""Pick up three items"",""textAr"":""التقطي ثلاثة أشياء""}]}
 ]}";
 
         public static ChapterDef[] Parse(string json)
@@ -189,6 +211,48 @@ namespace LightShadow.Gameplay
             return best;
         }
 
+        public const string SaveKey = "side_chapters";
+
+        public string ExportJson()
+        {
+            var state = new ChapterSaveState { chapters = new ChapterSaveEntry[defs.Length] };
+            for (int i = 0; i < defs.Length; i++)
+                state.chapters[i] = new ChapterSaveEntry { id = defs[i].id, steps = (int[])progress[i].Clone() };
+            return JsonUtility.ToJson(state);
+        }
+
+        // Replaces all progress with the saved one. Empty or bad JSON just
+        // resets. Counts are clamped to each step's target.
+        public void ImportJson(string json)
+        {
+            Reset();
+            if (string.IsNullOrEmpty(json)) return;
+            ChapterSaveState state;
+            try { state = JsonUtility.FromJson<ChapterSaveState>(json); }
+            catch (Exception) { return; }
+            if (state == null || state.chapters == null) return;
+            foreach (ChapterSaveEntry e in state.chapters)
+            {
+                if (e == null || string.IsNullOrEmpty(e.id) || e.steps == null) continue;
+                int c = IndexOf(e.id);
+                if (c < 0) continue;
+                for (int s = 0; s < e.steps.Length && s < progress[c].Length; s++)
+                    progress[c][s] = Mathf.Clamp(e.steps[s], 0, defs[c].steps[s].count);
+            }
+            for (int i = 0; i < defs.Length; i++)
+            {
+                bool all = true;
+                for (int s = 0; s < defs[i].steps.Length; s++) if (!StepDone(i, s)) { all = false; break; }
+                done[i] = all;
+            }
+        }
+
+        public int IndexOf(string chapterId)
+        {
+            for (int i = 0; i < defs.Length; i++) if (defs[i].id == chapterId) return i;
+            return -1;
+        }
+
         public void Reset()
         {
             for (int i = 0; i < defs.Length; i++)
@@ -238,8 +302,37 @@ namespace LightShadow.Gameplay
             tracker = new ChapterTracker(defs);
         }
 
-        void OnEnable() { GameTriggerBus.Raised += OnTrigger; }
-        void OnDisable() { GameTriggerBus.Raised -= OnTrigger; }
+        void OnEnable()
+        {
+            GameTriggerBus.Raised += OnTrigger;
+            SaveSystem.SaveCaptured += OnSaveCaptured;
+            SaveSystem.SaveApplied += OnSaveApplied;
+        }
+
+        void OnDisable()
+        {
+            GameTriggerBus.Raised -= OnTrigger;
+            SaveSystem.SaveCaptured -= OnSaveCaptured;
+            SaveSystem.SaveApplied -= OnSaveApplied;
+        }
+
+        void OnSaveCaptured(SaveSystem.SaveData data)
+        {
+            if (tracker != null) SaveSystem.SetContrib(data, ChapterTracker.SaveKey, tracker.ExportJson());
+        }
+
+        void OnSaveApplied(SaveSystem.SaveData data)
+        {
+            if (tracker == null) return;
+            tracker.ImportJson(SaveSystem.GetContrib(data, ChapterTracker.SaveKey));
+            HUDRefresh();
+        }
+
+        static void HUDRefresh()
+        {
+            LightShadow.UI.HUDController hud = LightShadow.UI.HUDController.Instance;
+            if (hud != null) hud.RefreshObjectives();
+        }
         void OnDestroy() { if (instance == this) instance = null; }
 
         // The line the HUD objective list appends: "Side chapter: The Quiet

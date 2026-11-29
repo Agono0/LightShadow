@@ -21,7 +21,7 @@ namespace LightShadow.Tests.Editor
         public void DefaultJson_ParsesTwoValidChapters()
         {
             ChapterDef[] defs = SideChapterData.Parse(SideChapterData.DefaultJson);
-            Assert.AreEqual(2, defs.Length);
+            Assert.AreEqual(3, defs.Length);
             Assert.AreEqual("quiet_hour", defs[0].id);
             Assert.AreEqual(3, defs[0].steps.Length);
             Assert.Greater(defs[0].meterReward, 0f);
@@ -177,6 +177,104 @@ namespace LightShadow.Tests.Editor
             finally { GameTriggerBus.Raised -= h; }
             Assert.AreEqual("hide_survived", got);
             Assert.AreEqual(1, n);
+        }
+
+        static ChapterTracker TwoChapters()
+        {
+            return new ChapterTracker(new[]
+            {
+                Chapter("a", Step("x", 2), Step("y")),
+                Chapter("b", Step("z"))
+            });
+        }
+
+        [Test]
+        public void Save_RoundTrip_KeepsProgress()
+        {
+            var t = TwoChapters();
+            int ch;
+            t.OnTrigger("x", out ch);
+            string json = t.ExportJson();
+            var u = TwoChapters();
+            u.ImportJson(json);
+            Assert.AreEqual(1, u.StepProgress(0, 0));
+            Assert.AreEqual(0, u.ActiveIndex);
+        }
+
+        [Test]
+        public void Save_RoundTrip_KeepsFinishedChapters()
+        {
+            var t = TwoChapters();
+            int ch;
+            t.OnTrigger("x", out ch); t.OnTrigger("x", out ch); t.OnTrigger("y", out ch);
+            var u = TwoChapters();
+            u.ImportJson(t.ExportJson());
+            Assert.IsTrue(u.IsDone(0));
+            Assert.AreEqual(1, u.ActiveIndex);
+        }
+
+        [Test]
+        public void Import_EmptyOrBad_ResetsToFresh()
+        {
+            var t = TwoChapters();
+            int ch;
+            t.OnTrigger("x", out ch);
+            t.ImportJson("");
+            Assert.AreEqual(0, t.StepProgress(0, 0));
+            t.OnTrigger("x", out ch);
+            t.ImportJson("{broken");
+            Assert.AreEqual(0, t.StepProgress(0, 0));
+        }
+
+        [Test]
+        public void Import_UnknownIdsAndExtraSteps_AreIgnored()
+        {
+            var t = TwoChapters();
+            t.ImportJson("{\"chapters\":[{\"id\":\"gone\",\"steps\":[1]},{\"id\":\"a\",\"steps\":[1,0,9,9]}]}");
+            Assert.AreEqual(1, t.StepProgress(0, 0));
+            Assert.AreEqual(0, t.StepProgress(1, 0));
+        }
+
+        [Test]
+        public void Import_ClampsCountsToTargets()
+        {
+            var t = TwoChapters();
+            t.ImportJson("{\"chapters\":[{\"id\":\"a\",\"steps\":[99,-4]}]}");
+            Assert.AreEqual(2, t.StepProgress(0, 0));
+            Assert.AreEqual(0, t.StepProgress(0, 1));
+            Assert.IsFalse(t.IsDone(0));
+        }
+
+        [Test]
+        public void Import_AfterReorderedChapters_FollowsIds()
+        {
+            var t = TwoChapters();
+            int ch;
+            t.OnTrigger("x", out ch); t.OnTrigger("x", out ch); t.OnTrigger("y", out ch);
+            var reordered = new ChapterTracker(new[] { Chapter("b", Step("z")), Chapter("a", Step("x", 2), Step("y")) });
+            reordered.ImportJson(t.ExportJson());
+            Assert.IsFalse(reordered.IsDone(0));
+            Assert.IsTrue(reordered.IsDone(1));
+            Assert.AreEqual(0, reordered.ActiveIndex);
+        }
+
+        [Test]
+        public void IndexOf_FindsByIdOrMinusOne()
+        {
+            var t = TwoChapters();
+            Assert.AreEqual(1, t.IndexOf("b"));
+            Assert.AreEqual(-1, t.IndexOf("nope"));
+        }
+
+        [Test]
+        public void CloseCalls_WildcardItemStepCountsAnyItem()
+        {
+            ChapterDef[] defs = SideChapterData.Parse(SideChapterData.DefaultJson);
+            var t = new ChapterTracker(new[] { defs[2] });
+            int ch;
+            t.OnTrigger("hide_survived", out ch); t.OnTrigger("hide_survived", out ch);
+            t.OnTrigger("item_added:key", out ch); t.OnTrigger("item_added:medkit", out ch);
+            Assert.AreEqual(ChapterTracker.Result.ChapterDone, t.OnTrigger("item_added:fuse", out ch));
         }
     }
 }
