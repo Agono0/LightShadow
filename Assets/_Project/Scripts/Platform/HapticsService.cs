@@ -20,9 +20,16 @@ namespace LightShadow.Platform
             set { PlayerPrefs.SetInt(PrefKey, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
+        // Medium: a survived wraith strike (pad only; phones already get Heavy on a catch).
+        public static void Hit()
+        {
+            GamepadRumble.Pulse(GamepadRumble.HitPulse);
+        }
+
         // Light: correct answers, fragment pickups.
         public static void Light()
         {
+            GamepadRumble.Pulse(GamepadRumble.LightPulse);
 #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
             if (Enabled) Handheld.Vibrate();
 #endif
@@ -31,6 +38,7 @@ namespace LightShadow.Platform
         // Heavy: being caught.
         public static void Heavy()
         {
+            GamepadRumble.Pulse(GamepadRumble.HeavyPulse);
 #if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
             if (Enabled) Handheld.Vibrate();
 #endif

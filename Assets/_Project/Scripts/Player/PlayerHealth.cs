@@ -101,6 +101,7 @@ namespace LightShadow.Player
                 if (died != null) died();
                 return false;
             }
+            LightShadow.Platform.HapticsService.Hit();
             Action hit = Hit;
             if (hit != null) hit();
             return true;
