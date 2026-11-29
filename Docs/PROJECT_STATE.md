@@ -74,9 +74,10 @@ Anything marked "unverified" has never been looked at by a person.
 - The Arabic question fields are AI-translated and **await a human/native review** before
   any release claim. The Egyptian story text and the 65 Gemini voice clips have likewise
   not been reviewed by a native speaker.
-- Owner design questions still open (nobody has decided, so nothing was changed): a spare
-  seventh fragment, batteries in the inventory, whether the torch starts off, silent calm
-  ambience, meter drain pace, torch tuning.
+- Owner design questions (spare seventh fragment, batteries in the inventory, torch start
+  state, silent calm ambience, meter drain pace, torch tuning): Ag has not answered. The task
+  agent decided each on 2026-11-29 to keep today's behaviour until the first playtest, and
+  recorded it in `Docs/DESIGN_DECISIONS.md` for Ag to override.
 - Needs Unity (cannot be done from source): lightmap bake (headless stalls, D11), scene
   visual checks, audio mix by ear, device profiling, store screenshots.
 - Only a small fraction of the imported pack clips is used; the rest is dormant headroom.
