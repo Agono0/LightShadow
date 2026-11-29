@@ -32,7 +32,7 @@ jobs:
       code: ${{ steps.filter.outputs.code }}
       player: ${{ steps.filter.outputs.player }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: filter
@@ -92,7 +92,7 @@ jobs:
 
 
       - if: needs.changes.outputs.code == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # The OBJ models are LFS files: without this the importer sees pointer text
           # and the import tests run against empty models.
@@ -171,7 +171,7 @@ jobs:
 
 
       - if: needs.changes.outputs.player == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
 
@@ -264,7 +264,7 @@ jobs:
 
 
       - if: needs.changes.outputs.player == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
 
