@@ -52,6 +52,7 @@ namespace LightShadow.Audio
             GameEvents.HideSurvived += OnHideSurvived;
             Inventory.ItemAdded += OnItemAdded;
             GameEvents.AssistGiven += OnAssist;
+            GameEvents.ChapterCompleted += OnChapterCompleted;
         }
 
         void OnDisable()
@@ -67,6 +68,7 @@ namespace LightShadow.Audio
             GameEvents.HideSurvived -= OnHideSurvived;
             Inventory.ItemAdded -= OnItemAdded;
             GameEvents.AssistGiven -= OnAssist;
+            GameEvents.ChapterCompleted -= OnChapterCompleted;
         }
 
         void OnDestroy()
@@ -83,6 +85,7 @@ namespace LightShadow.Audio
         void OnGate() { Fire("gate_powered"); }
         void OnDawn() { Fire("dawn"); }
         void OnAssist(int level) { Fire("assist_given:" + level); }
+        void OnChapterCompleted(string id) { Fire("chapter_done:" + id); }
         void OnHideSurvived(int count) { Fire("hide_survived"); }
         void OnItemAdded(string itemId) { Fire("item_added:" + itemId); }
 

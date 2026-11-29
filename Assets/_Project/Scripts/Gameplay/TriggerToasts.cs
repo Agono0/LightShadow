@@ -36,7 +36,8 @@ namespace LightShadow.Gameplay
         public const string DefaultJson = @"{""rules"":[
  {""trigger"":""hide_survived"",""textEn"":""It lost you. Stay quiet a moment longer."",""textAr"":""فقد أثرك. ابقي هادئة لحظة أخرى."",""seconds"":3.5,""cooldown"":30,""chance"":1},
  {""trigger"":""assist_given:*"",""textEn"":""A little help, just this once."",""textAr"":""مساعدة صغيرة، هذه المرة فقط."",""seconds"":3,""cooldown"":60,""chance"":1},
- {""trigger"":""item_added:medkit"",""textEn"":""A medkit. Carry only one."",""textAr"":""حقيبة إسعاف. احملي واحدة فقط."",""seconds"":3,""cooldown"":15,""chance"":1}
+ {""trigger"":""item_added:medkit"",""textEn"":""A medkit. Carry only one."",""textAr"":""حقيبة إسعاف. احملي واحدة فقط."",""seconds"":3,""cooldown"":15,""chance"":1},
+ {""trigger"":""gate_powered"",""textEn"":""The gate has power. Go."",""textAr"":""البوابة تعمل. اذهبي."",""seconds"":3.5,""cooldown"":60,""chance"":1}
 ]}";
 
         public static ToastRule[] Parse(string json)

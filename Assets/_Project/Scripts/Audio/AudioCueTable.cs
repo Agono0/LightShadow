@@ -59,6 +59,7 @@ namespace LightShadow.Audio
  {""trigger"":""assist_given:2"",""kind"":""voice"",""id"":""VO_Cue_AssistHelp"",""cooldown"":120,""chance"":1},
  {""trigger"":""item_added:medkit"",""kind"":""voice"",""id"":""VO_Cue_FoundMedkit"",""cooldown"":60,""chance"":1},
  {""trigger"":""item_added:master_key"",""kind"":""voice"",""id"":""VO_Cue_FoundMasterKey"",""cooldown"":60,""chance"":1},
+ {""trigger"":""chapter_done:*"",""kind"":""voice"",""id"":""VO_Cue_ChapterDone"",""cooldown"":30,""chance"":1},
  {""trigger"":""menace_high"",""kind"":""sfx"",""id"":""SFX_BuildingCreak"",""volume"":0.8,""cooldown"":45,""chance"":0.7},
  {""trigger"":""puzzle_failed:*"",""kind"":""sfx"",""id"":""SFX_WindBrokenGlass"",""volume"":0.5,""cooldown"":30,""chance"":0.25}
 ]}";

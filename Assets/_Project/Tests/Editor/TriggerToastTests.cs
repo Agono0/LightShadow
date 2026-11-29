@@ -11,9 +11,9 @@ namespace LightShadow.Tests.Editor
         }
 
         [Test]
-        public void DefaultJson_ParsesThreeRules()
+        public void DefaultJson_ParsesFourRules()
         {
-            Assert.AreEqual(3, ToastRules.Parse(ToastRules.DefaultJson).Length);
+            Assert.AreEqual(4, ToastRules.Parse(ToastRules.DefaultJson).Length);
         }
 
         [Test]
