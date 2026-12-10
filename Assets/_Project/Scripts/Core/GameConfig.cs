@@ -228,5 +228,13 @@ namespace LightShadow.Core
         public float occlusionIntervalSeconds = 0.25f;
         public float occlusionCutoffHz = 2400f;
         public float occlusionVolumeDb = -6f;
+
+        [Header("Chapters (Docs/CHAPTERS.md)")]
+        // The night is told in three chapters; each one ends at its fuse box and
+        // the next one opens with a card. card seconds is how long that card
+        // stays up; the opening delay lets the night's first line play before
+        // chapter 1's card arrives.
+        public float chapterCardSeconds = 6f;
+        public float chapterOpeningDelaySeconds = 7f;
     }
 }

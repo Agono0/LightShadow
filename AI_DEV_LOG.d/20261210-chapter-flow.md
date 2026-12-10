@@ -1,0 +1,6 @@
+## 2026-12-10 - Chapter flow: chapter 1 exits into chapter 2, chapter 2 into chapter 3 (lightshadow execution)
+- Owner request: "Make exit in chapter 1 navigate to chapter two" + "و من الفصل التاني لي الفصل التالت". Read of the code: the night is one school level with three acts and no chapter machinery at all, so the chapters now follow the fuse boxes each act ends with (Docs/CHAPTERS.md).
+- `ChapterFlow.cs`: the table (fuse count → chapter, titles, purpose line, exit line, card text) and `ChapterProgress` (forward-only, save blob, damaged-blob tolerance).
+- `ChapterDirector.cs`: runtime director created on scene load (same pattern as AssistDirector, no scene edit), card + school bell + objectives peek + autosave on each boundary, save/restore of the chapter, `GameEvents.ChapterStarted`.
+- `HUDController.ShowChapterCard` and the chapter title as the objectives header; `SaveSlotUI` now takes its chapter from the same table; Arabic for the three titles and purpose lines; two `GameConfig` timings.
+- Not editor-verified: no Unity on this machine. CI (compile + EditMode tests + the three player builds) is the only signal. State carry-over is by construction (nothing reloads between chapters).
