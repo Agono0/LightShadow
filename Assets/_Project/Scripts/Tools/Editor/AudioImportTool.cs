@@ -51,27 +51,40 @@ namespace LightShadow.Tools
             }
 
             // ---- interface / quiz ------------------------------------------------
-            library.quizCorrect = ImportCopy("KenneyInterfaceSounds/Audio/confirmation_002.ogg", SfxFolder, "SFX_QuizCorrect");
-            library.quizWrong = ImportCopy("KenneyInterfaceSounds/Audio/error_004.ogg", SfxFolder, "SFX_QuizWrong");
-            library.click = ImportCopy("KenneyInterfaceSounds/Audio/click_002.ogg", SfxFolder, "SFX_Click");
-            library.pickup = ImportCopy("KenneyInterfaceSounds/Audio/pluck_002.ogg", SfxFolder, "SFX_Pickup");
-            library.power = ImportCopy("KenneyImpactSounds/Audio/impactMetal_heavy_002.ogg", SfxFolder, "SFX_Power");
-            library.doorCreak = ImportCopy("KenneyRPAAudio/Audio/creak1.ogg", SfxFolder, "SFX_DoorCreak");
+            // Never overwrite a good reference with null: a pack file that is
+            // missing from a partial checkout must not wipe the library that
+            // the repo already ships.
+            library.quizCorrect = ImportCopy("KenneyInterfaceSounds/Audio/confirmation_002.ogg", SfxFolder, "SFX_QuizCorrect") ?? library.quizCorrect;
+            library.quizWrong = ImportCopy("KenneyInterfaceSounds/Audio/error_004.ogg", SfxFolder, "SFX_QuizWrong") ?? library.quizWrong;
+            library.click = ImportCopy("KenneyInterfaceSounds/Audio/click_002.ogg", SfxFolder, "SFX_Click") ?? library.click;
+            library.pickup = ImportCopy("KenneyInterfaceSounds/Audio/pluck_002.ogg", SfxFolder, "SFX_Pickup") ?? library.pickup;
+            library.power = ImportCopy("KenneyImpactSounds/Audio/impactMetal_heavy_002.ogg", SfxFolder, "SFX_Power") ?? library.power;
+            library.doorCreak = ImportCopy("KenneyRPAAudio/Audio/creak1.ogg", SfxFolder, "SFX_DoorCreak") ?? library.doorCreak;
 
             // ---- footsteps (surface variants) ------------------------------------
-            library.footstepConcrete = new AudioClip[4];
-            for (int i = 0; i < 4; i++)
+            // Only fill an empty family: the folder holds more variants than the
+            // pack copies below (5 concrete, 8 wood), and the sync owns the
+            // array contents. Re-allocating here used to shrink every family
+            // back to 4/2 on each build.
+            if (library.footstepConcrete == null || library.footstepConcrete.Length == 0)
             {
-                library.footstepConcrete[i] = ImportCopy(
-                    "KenneyImpactSounds/Audio/footstep_concrete_00" + i + ".ogg",
-                    SfxFolder, "SFX_FootstepConcrete_" + i);
+                library.footstepConcrete = new AudioClip[4];
+                for (int i = 0; i < 4; i++)
+                {
+                    library.footstepConcrete[i] = ImportCopy(
+                        "KenneyImpactSounds/Audio/footstep_concrete_00" + i + ".ogg",
+                        SfxFolder, "SFX_FootstepConcrete_" + i);
+                }
             }
-            library.footstepWood = new AudioClip[2];
-            for (int i = 0; i < 2; i++)
+            if (library.footstepWood == null || library.footstepWood.Length == 0)
             {
-                library.footstepWood[i] = ImportCopy(
-                    "KenneyImpactSounds/Audio/footstep_wood_00" + i + ".ogg",
-                    SfxFolder, "SFX_FootstepWood_" + i);
+                library.footstepWood = new AudioClip[2];
+                for (int i = 0; i < 2; i++)
+                {
+                    library.footstepWood[i] = ImportCopy(
+                        "KenneyImpactSounds/Audio/footstep_wood_00" + i + ".ogg",
+                        SfxFolder, "SFX_FootstepWood_" + i);
+                }
             }
 
             // ---- the Shadow's voice ----------------------------------------------
@@ -81,10 +94,13 @@ namespace LightShadow.Tools
                 "GhostMoansCC0/wav/qubodup-GhostMoan02.wav",
                 "GhostMoansCC0/wav/qubodup-GhostMoan03.wav",
             };
-            library.shadowMoans = new AudioClip[moanSources.Length];
-            for (int i = 0; i < moanSources.Length; i++)
+            if (library.shadowMoans == null || library.shadowMoans.Length == 0)
             {
-                library.shadowMoans[i] = ImportCopy(moanSources[i], SfxFolder, "SFX_ShadowMoan_" + i);
+                library.shadowMoans = new AudioClip[moanSources.Length];
+                for (int i = 0; i < moanSources.Length; i++)
+                {
+                    library.shadowMoans[i] = ImportCopy(moanSources[i], SfxFolder, "SFX_ShadowMoan_" + i);
+                }
             }
 
             // ---- ambience ---------------------------------------------------------

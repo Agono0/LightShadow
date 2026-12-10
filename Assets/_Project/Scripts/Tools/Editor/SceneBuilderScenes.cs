@@ -48,6 +48,30 @@ namespace LightShadow.Tools
             var bootstrap = new GameObject("Bootstrap");
             bootstrap.AddComponent<BootstrapLoader>();
 
+            // One audio root for the whole app. The menu and the ending have no
+            // Systems object, so before this the AudioManager and the clip
+            // registry only existed inside the school: AudioManager.Instance
+            // was null in 01_MainMenu and 03_Ending, which made every Sfx.Play
+            // there (UI clicks, the ending's dawn ambience) a no-op, and the
+            // first school load was the first time any clip was registered.
+            // The root persists; the school's own Systems AudioManager stands
+            // down because AudioManager keeps the first instance.
+            var audioRoot = new GameObject("AudioRoot");
+            AudioManager rootAudio = audioRoot.AddComponent<AudioManager>();
+            rootAudio.persistAcrossScenes = true;
+            rootAudio.musicSource = CreateAudioSource(audioRoot.transform, "MusicSource");
+            rootAudio.ambienceSource = CreateAudioSource(audioRoot.transform, "AmbienceSource");
+            rootAudio.sfxSource = CreateAudioSource(audioRoot.transform, "SfxSource");
+            rootAudio.voiceSource = CreateAudioSource(audioRoot.transform, "VoiceSource");
+            LightShadow.Audio.AudioLibrary rootLibrary =
+                AssetDatabase.LoadAssetAtPath<LightShadow.Audio.AudioLibrary>(
+                    "Assets/_Project/Audio/AudioLibrary.asset");
+            if (rootLibrary != null)
+            {
+                var rootClips = audioRoot.AddComponent<LightShadow.Audio.AudioLibraryBootstrap>();
+                rootClips.library = rootLibrary;
+            }
+
             // The mixer must be wired process-wide before the menu loads
             // (D15 follow-up §4.2); snapshot driving starts here and the school
             // Systems copy is the fallback for direct school-scene play.

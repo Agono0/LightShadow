@@ -89,6 +89,12 @@ namespace LightShadow.Audio
                 levels[i] = PlayerPrefs.GetInt(PrefKeys[i], (int)DefaultLevel);
             }
 
+            // AudioSnapshotController.Awake (the SetMixer call) runs before
+            // this hook, so the mixer is holding the DEFAULT levels right now.
+            // Push the saved slider values or a restart plays at the defaults
+            // while the settings card shows the saved numbers.
+            if (MixerActive) ApplyMixerVolumes();
+
             SceneManager.sceneLoaded += OnSceneLoaded;
             ScanActiveScene();
         }

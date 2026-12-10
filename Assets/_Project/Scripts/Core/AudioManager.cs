@@ -15,9 +15,26 @@ namespace LightShadow.Core
         public AudioSource sfxSource;
         public AudioSource voiceSource;
 
+        [Header("Lifetime")]
+        [Tooltip("Set by the bootstrap scene's AudioRoot: this manager and its four sources survive every scene load, so the menu, the ending and the school all have audio. Without it the menu and the ending have no AudioManager at all and every Sfx.Play there is a no-op.")]
+        public bool persistAcrossScenes;
+        [Tooltip("Log one audio-state line at startup (clips registered, listeners, mixer, master level) so a silent build is visible in the player log.")]
+        public bool logAudioHealth = true;
+
         void Awake()
         {
+            // One manager for the process. The persistent AudioRoot owns the
+            // mix; a scene-local manager (the school Systems object) must not
+            // steal Instance, or two managers end up driving the same buses
+            // and the one that dies with its scene takes the music with it.
+            if (Instance != null && Instance != this)
+            {
+                Destroy(this);
+                return;
+            }
+
             Instance = this;
+            if (persistAcrossScenes) DontDestroyOnLoad(gameObject);
             // Reverb zone mix policy (Docs/REVERB_ZONES.md): voice stays dry
             // so narration reads as inner voice in every room. Music and SFX
             // keep the default mix (1) and take the room's reverb; UI clicks
@@ -35,6 +52,25 @@ namespace LightShadow.Core
         void OnDestroy()
         {
             if (Instance == this) Instance = null;
+        }
+
+        void Start()
+        {
+            if (logAudioHealth) LogAudioHealth();
+        }
+
+        // One line per run in the player log. The sound bugs this project keeps
+        // hitting (an empty clip registry, no listener in a scene, a mixer that
+        // never resolved its groups, a master slider saved at 0) are invisible
+        // from inside the game; this makes the next report diagnosable.
+        void LogAudioHealth()
+        {
+            AudioListener[] listeners = FindObjectsByType<AudioListener>(FindObjectsSortMode.None);
+            Debug.Log("[LightShadow] Audio: clips=" + LightShadow.Audio.SfxRegistry.Count
+                + " listeners=" + listeners.Length
+                + " mixer=" + (LightShadow.Audio.VolumeCategories.MixerActive ? "on" : "off")
+                + " master=" + LightShadow.Audio.VolumeCategories.GetLevel(LightShadow.Audio.VolumeCategories.Category.Master) + "/10"
+                + " listenerVolume=" + AudioListener.volume);
         }
 
         public void PlayMusic(AudioClip clip)

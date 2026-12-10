@@ -230,10 +230,6 @@ namespace LightShadow.Tools
         static string BuildAll()
         {
             ConfigureProjectSettings();
-            // Generated assets are rebuilt from code, never hand-synced: the
-            // AudioLibrary references follow the SFX folder's naming
-            // convention before any scene or player build runs.
-            AudioLibrarySync.Sync();
             EnsureFolder(DataFolder);
             EnsureFolder(QuestionsFolder);
             EnsureFolder(MaterialsFolder);
@@ -248,7 +244,13 @@ namespace LightShadow.Tools
             UiThemeTool.Generate();
 
             // The audio library must exist before the Systems object is wired.
+            // ImportAll places the clips (pack copies, importer settings); the
+            // sync then fills every library field from the folder. The order
+            // matters: the sync used to run first, so a build that had to copy
+            // a clip saw an empty folder, left the field null, and the sound
+            // stayed silent even though the clip shipped.
             AudioImportTool.ImportAll();
+            Debug.Log("[LightShadow] " + AudioLibrarySync.Sync());
 
             // The mixer must exist before scenes are built for the same reason:
             // AudioSnapshotController gets wired with M_Main.mixer on the

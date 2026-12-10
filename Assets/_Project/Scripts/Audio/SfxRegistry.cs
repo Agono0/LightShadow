@@ -69,6 +69,11 @@ namespace LightShadow.Audio
             return false;
         }
 
+        /// <summary>How many ids are registered right now. The startup audio
+        /// health line prints it: 0 means AudioLibraryBootstrap never ran or
+        /// the library asset was empty, and every Sfx.Play is a no-op.</summary>
+        public static int Count => clips.Count;
+
         public static void Clear()
         {
             clips.Clear();
