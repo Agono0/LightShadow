@@ -164,10 +164,11 @@ namespace LightShadow.UI
 
         string Describe(SaveSystem.SaveData data)
         {
-            // Act from progress (approximate, documented): no fuses = Act I,
-            // some = Act II, all three = Act III / dawn. Templates are
-            // translated first, then formatted.
-            int chapter = data.fusesRestored <= 0 ? 1 : data.fusesRestored < GameManager.FuseTarget ? 2 : 3;
+            // Chapter from the fuse count, through the one table the runtime
+            // chapter director uses (Docs/CHAPTERS.md): no fuses = chapter 1,
+            // the first fuse opens chapter 2, the second opens chapter 3.
+            // Templates are translated first, then formatted.
+            int chapter = ChapterFlow.ChapterForFuses(data.fusesRestored);
             return string.Format(StoryStrings.Tr("CHAPTER {0}"), chapter) + "\n"
                 + FormatFragments(data.fragmentsCollected) + "\n"
                 + string.Format(StoryStrings.Tr("Saved {0}"), FormatStamp(data.savedAtUtc));

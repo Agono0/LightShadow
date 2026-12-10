@@ -36,6 +36,12 @@ namespace LightShadow.UI
         string lastPromptSource = "";
         string lastMessageSource = "";
 
+        // Chapter card (Docs/CHAPTERS.md). Held as a chapter number instead of
+        // a finished string so a language switch re-renders it like every other
+        // message, and so nothing can drift from ChapterFlow's table.
+        bool chapterCardOnScreen;
+        int lastChapterCard = ChapterFlow.FirstChapter;
+
         // Story beats queue behind whatever is on screen, so a memory flash and
         // its follow-up line both play without overwriting each other.
         struct QueuedMessage
@@ -235,7 +241,11 @@ namespace LightShadow.UI
             {
                 messageText.font = font;
                 messageText.alignment = arabic ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
-                if (!string.IsNullOrEmpty(lastMessageSource))
+                if (chapterCardOnScreen)
+                {
+                    messageText.text = ChapterFlow.CardTextLocalized(lastChapterCard);
+                }
+                else if (!string.IsNullOrEmpty(lastMessageSource))
                 {
                     messageText.text = Localization.TrPresent(lastMessageSource);
                 }
@@ -269,6 +279,7 @@ namespace LightShadow.UI
         {
             messageQueue.Clear();
             messageTimer = 0f;
+            chapterCardOnScreen = false;
             if (messageText != null) messageText.gameObject.SetActive(false);
         }
 
@@ -282,6 +293,7 @@ namespace LightShadow.UI
 
         void DisplayMessage(string text, float seconds)
         {
+            chapterCardOnScreen = false;
             lastMessageSource = text;
             messageText.text = Localization.TrPresent(text);
             ApplyLanguageUI();
@@ -296,6 +308,24 @@ namespace LightShadow.UI
             if (string.IsNullOrEmpty(text)) return;
             if (messageTimer <= 0f) ShowMessage(text, seconds);
             else messageQueue.Enqueue(new QueuedMessage { text = text, seconds = seconds });
+        }
+
+        // ---- Chapter card (Docs/CHAPTERS.md) ------------------------------------
+
+        // The card a chapter opens with: its title over the line that says what
+        // the chapter is for. Takes over from any queued beat, the same way an
+        // urgent message does, because it marks a boundary in the night.
+        public void ShowChapterCard(int chapter, float seconds = 6f)
+        {
+            if (messageText == null) return;
+            messageQueue.Clear();
+            chapterCardOnScreen = true;
+            lastChapterCard = ChapterFlow.Clamp(chapter);
+            lastMessageSource = "";
+            messageText.text = ChapterFlow.CardTextLocalized(lastChapterCard);
+            ApplyLanguageUI();
+            messageText.gameObject.SetActive(true);
+            messageTimer = seconds;
         }
 
         // ---- Objectives list (Tab / touch button) --------------------------------
@@ -353,6 +383,9 @@ namespace LightShadow.UI
                 gm.FragmentsCollected, GameManager.FragmentTarget, hasKey, wiringSolved, gm.GatePowered);
 
             StringBuilder builder = new StringBuilder();
+            // The night always says which chapter it is in (Docs/CHAPTERS.md),
+            // so the list and the chapter card can never disagree.
+            builder.AppendLine(Localization.TrPresent(ChapterFlow.TitleKey(LightShadow.Gameplay.ChapterDirector.ChapterNow())));
             builder.AppendLine(Localization.Format(lines[0], gm.FusesRestored, GameManager.FuseTarget));
             builder.AppendLine(Localization.Format(lines[1], gm.FragmentsCollected, GameManager.FragmentTarget));
             builder.AppendLine(Localization.TrPresent(lines[2]));

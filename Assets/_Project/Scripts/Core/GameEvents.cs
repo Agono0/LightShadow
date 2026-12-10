@@ -57,6 +57,12 @@ namespace LightShadow.Core
         // A side chapter was completed. Payload: chapter id.
         public static event Action<string> ChapterCompleted;
 
+        // A chapter of the night began (Docs/CHAPTERS.md). Payload: chapter
+        // number, 1-3. Raised by ChapterDirector on every boundary and once
+        // when a new night opens on chapter 1. Additive: the side-chapter
+        // events above are a different system and keep their names.
+        public static event Action<int> ChapterStarted;
+
         // A wing puzzle was solved. Payload: puzzle id (PuzzleBase.puzzleId).
         public static event Action<string> PuzzleSolved;
 
@@ -147,6 +153,11 @@ namespace LightShadow.Core
         public static void RaiseChapterCompleted(string chapterId)
         {
             ChapterCompleted?.Invoke(chapterId);
+        }
+
+        public static void RaiseChapterStarted(int chapter)
+        {
+            ChapterStarted?.Invoke(chapter);
         }
 
         public static void RaisePuzzleSolved(string puzzleId)

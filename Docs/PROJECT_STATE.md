@@ -47,6 +47,11 @@ Anything marked "unverified" has never been looked at by a person.
 - **Puzzles.** Seven wing puzzles (`Gameplay/Puzzles`): chalkboard cipher, catalogue sort,
   first-aid order, map locker, optics bench, stage lights, gate circuit; keys come from
   solving them (`PuzzleKeyRewards`). Solved ids ride the save blob.
+- **Chapters.** The night runs as three chapters (`Docs/CHAPTERS.md`): a chapter ends when its
+  fuse box comes back, the next one opens with a card, the school bell, the objectives peek and
+  an autosave, and nothing reloads between them, so health, inventory, torch, meter, language and
+  answers carry over. Chapter 3 still ends at the main gate and the ending. One table
+  (`ChapterFlow`) feeds the card, the objectives header, the save blob and the save-slot label.
 - **Saves.** Three slots plus settings under `persistentDataPath`, autosave at checkpoints,
   the gate and (mobile) app pause, identity-based restore of pickups and doors, layout
   version guard, atomic writes.

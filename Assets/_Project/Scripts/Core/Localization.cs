@@ -316,6 +316,17 @@ namespace LightShadow.Core
             { "Act II", "الفصل الثاني" },
             { "Act III", "الفصل الثالث" },
 
+            // ---- chapters (Docs/CHAPTERS.md) --------------------------------
+            // The owner's approved storyboards call the three chapters
+            // "الفصل الأول/الثاني/الثالث" (the Arabic review's Act-vs-Chapter
+            // note is still open; these follow the approved sheets).
+            { "CHAPTER 1 · LOCKED IN", "الفصل الأول · مقفولة جوه" },
+            { "CHAPTER 2 · THE DARK WINGS", "الفصل الثاني · الأجنحة الضلمة" },
+            { "CHAPTER 3 · DAWN", "الفصل الثالث · الفجر" },
+            { "The gate is shut behind her. Bring the light back.", "البوابة اتقفلت وراها. رجّعي النور." },
+            { "The wings are open. Two fuse boxes are still dark.", "الأجنحة اتفتحت. فاضل صندوقَي مصاهر لسه مطفّيين." },
+            { "One fuse box left, then the gate.", "فاضل صندوق مصاهر واحد، وبعدين البوابة." },
+
             // ---- settings -------------------------------------------------
             { "Resolution", "الدقة" },
             { "Fullscreen", "ملء الشاشة" },
