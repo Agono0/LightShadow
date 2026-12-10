@@ -59,9 +59,11 @@ namespace LightShadow.Tests.Editor
         {
             for (int chapter = ChapterFlow.FirstChapter; chapter <= ChapterFlow.LastChapter; chapter++)
             {
-                StringAssert.IsNotEmpty(ChapterFlow.TitleKey(chapter));
-                StringAssert.IsNotEmpty(ChapterFlow.BeginKey(chapter));
-                StringAssert.IsNotEmpty(ChapterFlow.ExitKey(chapter));
+                // StringAssert.IsNotEmpty is not in this project's NUnit;
+                // the empty check is spelled out so the gate stays green.
+                Assert.IsFalse(string.IsNullOrEmpty(ChapterFlow.TitleKey(chapter)), "title " + chapter);
+                Assert.IsFalse(string.IsNullOrEmpty(ChapterFlow.BeginKey(chapter)), "purpose " + chapter);
+                Assert.IsFalse(string.IsNullOrEmpty(ChapterFlow.ExitKey(chapter)), "exit " + chapter);
                 Assert.IsFalse(ChapterFlow.IsFinal(chapter) && chapter < ChapterFlow.LastChapter);
             }
             Assert.AreNotEqual(ChapterFlow.TitleKey(1), ChapterFlow.TitleKey(2));
