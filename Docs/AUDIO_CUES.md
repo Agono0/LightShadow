@@ -16,6 +16,13 @@ Reverb zones / mixer wiring are B.4 and are coordinated separately.
   - **drop-in** — an existing consumer already asks for this id/family; adding the
     file(s) + library entry is enough.
   - **new id** — needs one bootstrap/library line from the Scripts owner before it plays.
+- The library asset itself is never hand-edited: `AudioLibrarySync` fills every field
+  from the folder by naming convention on each `SceneBuilder.BuildAll`, after
+  `AudioImportTool` has placed the clips. Its id -> field table is the only place a new
+  cue is registered, and the build log prints a summary with the ids that still have no
+  clip on disk (`AudioLibrary sync: N field(s) updated ...`). If a sound is silent,
+  check that line first: an id with no row in the table plays nothing at all, while a
+  row with no file falls back to the synthesised clip (if the caller passes one).
 - Naming (AGENTS.md rule 3): `SFX_` / `MUS_` / `AMB_`, variant families `_0.._n`, English,
   no spaces.
 - Import targets (MASTER_PLAN §8.4): short SFX ADPCM, Decompress On Load, mono;

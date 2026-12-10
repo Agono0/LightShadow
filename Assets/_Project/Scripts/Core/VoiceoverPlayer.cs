@@ -16,6 +16,7 @@ namespace LightShadow.Core
         static readonly HashSet<string> missing = new HashSet<string>();
         static string loadedLocale = "";
         static readonly HashSet<string> loggedPlays = new HashSet<string>();
+        static bool loggedMissingLocale;
 
         // What the last Play() did, for the dev console and bug reports.
         public static string LastStatus { get; private set; } = "";
@@ -34,6 +35,7 @@ namespace LightShadow.Core
             loadedLocale = Locale;
             clips.Clear();
             missing.Clear();
+            loggedMissingLocale = false;
             // Clips load one at a time on first use (audit 4.4): no bulk load
             // spike, and the old locale's clips are dropped here and unloaded.
             Resources.UnloadUnusedAssets();
@@ -64,7 +66,16 @@ namespace LightShadow.Core
                 // the dictionary every time it shows.
                 missing.Add(lineId);
                 Stop(); // a new line must not talk over the previous clip
-                Debug.LogWarning("[LightShadow] No voice clip for " + lineId + " (" + loadedLocale + ", Resources/" + VoRoot + "/" + loadedLocale + "). Caller decides: story nodes may use SAPI, the ending shows subtitles only.");
+                // One line per locale, not one per story node: the shipped
+                // clips are Arabic only (Resources/VOEG/AR), so an English run
+                // misses every line and used to bury the log in warnings while
+                // the game played with no narration at all.
+                if (!loggedMissingLocale)
+                {
+                    loggedMissingLocale = true;
+                    Debug.LogWarning("[LightShadow] No voice clips for locale " + loadedLocale + " under Resources/" + VoRoot + "/"
+                        + loadedLocale + ": narration is silent for this run (subtitles only). First missing line: " + lineId + ".");
+                }
                 return false;
             }
 
